@@ -1310,18 +1310,18 @@ def loft_angle(m):
     loft = row["loft"]
     club = club_noun(m, row["club"])
     W, H = 200, 176
-    px, py = 62, 150          # leading edge, on the ground
+    px, py = W - 62, 150      # leading edge, on the ground; target is to the right
     face = 104
     rad = math.radians(loft)
-    tx, ty = px + face * math.sin(rad), py - face * math.cos(rad)
+    tx, ty = px - face * math.sin(rad), py - face * math.cos(rad)
     # the head behind the face: sole along the ground, back edge up to the topline
     sole = 30 + 34 * math.sin(rad)
-    bx = px + sole
+    bx = px - sole
     arc = 46
-    ax, ay = px + arc * math.sin(rad), py - arc * math.cos(rad)
+    ax, ay = px - arc * math.sin(rad), py - arc * math.cos(rad)
     # topline and back of the head, so the wedge reads as a club rather than
     # a triangle: a short flat topline, then down to the trailing edge
-    hx, hy = tx + 9 * math.cos(rad), ty + 9 * math.sin(rad)
+    hx, hy = tx - 9 * math.cos(rad), ty + 9 * math.sin(rad)
 
     out = [svg_open(
         W, H, f"{m['brand']} {m['model']} {club} loft angle",
@@ -1329,23 +1329,24 @@ def loft_angle(m):
         f"the loft of the {club}.", "la", 300)]
     out.append(f'<line x1="8" x2="{W - 8}" y1="{py}" y2="{py}" stroke="{FIG_AXIS}"/>')
     out.append(f'<path d="M{px} {py}L{xy(tx)} {xy(ty)}L{xy(hx)} {xy(hy)}'
-               f'Q{xy(bx + 14)} {xy(py - 30)} {xy(bx + 8)} {py}Z" '
+               f'Q{xy(bx - 14)} {xy(py - 30)} {xy(bx - 8)} {py}Z" '
                f'fill="{FIG_GREEN}" fill-opacity=".14"/>')
     out.append(f'<line x1="{px}" x2="{px}" y1="{py}" y2="26" stroke="{FIG_MUTED}" '
                f'stroke-dasharray="3 3"/>')
-    out.append(f'<path d="M{px} {py - arc}A{arc} {arc} 0 0 1 {xy(ax)} {xy(ay)}" '
+    out.append(f'<path d="M{px} {py - arc}A{arc} {arc} 0 0 0 {xy(ax)} {xy(ay)}" '
                f'fill="none" stroke="{FIG_B}" stroke-width="1.5"/>')
     out.append(f'<line x1="{px}" x2="{xy(tx)}" y1="{py}" y2="{xy(ty)}" '
                f'stroke="{FIG_GREEN}" stroke-width="3" stroke-linecap="round"/>')
-    out.append(f'<text x="{px - 8}" y="{py - arc + 2}" text-anchor="end" '
+    out.append(f'<text x="{px + 8}" y="{py - arc + 2}" '
                f'font-size="13" font-weight="700">{num(loft)}°</text>')
     out.append(f'<text x="{px}" y="18" text-anchor="middle" font-size="8" '
                f'fill="{FIG_MUTED}">Vertical</text>')
-    out.append(f'<text x="{xy(min(tx + 4, W - 30))}" y="{xy(max(ty - 5, 10))}" '
-               f'font-size="8" fill="{FIG_MUTED}">Face</text>')
-    out.append(f'<path d="M34 {py + 14}H12m5 -4l-5 4l5 4" fill="none" '
+    out.append(f'<text x="{xy(max(tx - 4, 30))}" y="{xy(max(ty - 5, 10))}" '
+               f'text-anchor="end" font-size="8" fill="{FIG_MUTED}">Face</text>')
+    out.append(f'<path d="M{W - 34} {py + 14}H{W - 12}m-5 -4l5 4l-5 4" fill="none" '
                f'stroke="{FIG_MUTED}"/>')
-    out.append(f'<text x="38" y="{py + 17}" font-size="8" fill="{FIG_MUTED}">Target</text>')
+    out.append(f'<text x="{W - 38}" y="{py + 17}" text-anchor="end" font-size="8" '
+               f'fill="{FIG_MUTED}">Target</text>')
     out.append("</svg>")
     caption = (f"The {esc(club)} face, drawn at its {num(loft)}° loft from the chart. "
                "Head shape is schematic, not to scale.")
