@@ -35,9 +35,12 @@ GA_ENABLED = bool(GA_ID) and GA_ID != "G-XXXXXXXXXX"
 ADSENSE_CLIENT = "ca-pub-5861928596436289"
 
 # Affiliate programme IDs. Set an ID to enable tracked links for that
-# partner; leave empty to use plain search links instead. eBay is the only
-# affiliate partner — do not add retailer links without a signed programme.
+# partner; leave empty to use plain search links instead. eBay and Amazon are
+# the affiliate partners — do not add retailer links without a signed programme.
 EBAY_CAMPAIGN_ID = "5339221177"  # eBay Partner Network
+# Amazon Associates store ID. One Associates account covers several sites;
+# loftchart.com is listed on it.
+AMAZON_TAG = "coldcaseindex-20"
 
 # Consent mode regions that default to denied: the EU27 plus the rest of the
 # EEA (IS/LI/NO), the UK and Switzerland. Google matches `region` on ISO 3166
@@ -1638,7 +1641,8 @@ def wedge_compare_chart(a, b, label_a, label_b):
 
 AFFILIATE_DISCLOSURE = (
     '<p class="affiliate-note">We may earn a commission from purchases made '
-    'through links on this page at no extra cost to you.</p>')
+    'through links on this page at no extra cost to you. As an Amazon '
+    'Associate, LoftChart earns from qualifying purchases.</p>')
 
 
 def wedge_availability(m):
@@ -1814,8 +1818,18 @@ def _ebay_url(query):
     return base
 
 
-def _shop_links(m):
-    """Return the eBay shop URL for a model.
+def _amazon_url(query):
+    """Amazon search link. The data carries no ASINs, and most catalogued
+    models are discontinued (sold as used/renewed listings), so a search is
+    the only link that reliably lands on something buyable."""
+    base = f"https://www.amazon.com/s?k={quote_plus(query)}"
+    if AMAZON_TAG:
+        return f"{base}&tag={AMAZON_TAG}"
+    return base
+
+
+def _shop_query(m):
+    """Search phrase for a model.
 
     Wood family names are shared with iron lines (G440, Stealth), so the
     wood queries say which club they mean; iron and wedge queries stay as they
@@ -1824,19 +1838,35 @@ def _shop_links(m):
     query = f"{m['brand']} {m['model']}"
     if is_wood(m):
         query += f" {WOOD_NOUN[m['club_type']]}"
-    return _ebay_url(f"{query} golf")
+    return f"{query} golf"
 
 
-def _shop_buttons(ebay_url):
-    """The eBay button shared by the model and guide shop blocks.
+def _shop_links(m):
+    """Return the eBay shop URL for a model."""
+    return _ebay_url(_shop_query(m))
 
-    eBay is the sole affiliate partner, so it gets the one button and the
-    primary (solid, highest-contrast) treatment. The label carries a verb —
-    a retailer name alone reads as a citation, not something to click.
+
+def _amazon_shop_link(m):
+    """Return the Amazon shop URL for a model."""
+    return _amazon_url(_shop_query(m))
+
+
+def _amazon_btn(amazon_url, text="Search Amazon"):
+    return (f'<a href="{esc(amazon_url)}" rel="sponsored nofollow noopener" '
+            f'target="_blank" class="shop-btn shop-amazon">{esc(text)}</a>')
+
+
+def _shop_buttons(ebay_url, amazon_url):
+    """The eBay + Amazon buttons shared by the model and guide shop blocks.
+
+    eBay keeps the primary (solid, highest-contrast) treatment: the archive is
+    mostly discontinued sets, which the used market carries best. Amazon is
+    the secondary, outlined option. Labels carry a verb — a retailer name
+    alone reads as a citation, not something to click.
     """
     return (f'<a href="{esc(ebay_url)}" rel="sponsored nofollow noopener" '
             f'target="_blank" class="shop-btn shop-ebay shop-btn-primary">'
-            f'See eBay listings</a>')
+            f'See eBay listings</a>' + _amazon_btn(amazon_url))
 
 
 def top_cta(m):
@@ -1844,14 +1874,17 @@ def top_cta(m):
 
     The main shop block sits below the spec table, which puts it under the
     fold on every page; this strip is the above-the-fold entry point. One
-    button — eBay is the sole affiliate partner.
+    eBay button keeps the primary treatment, Amazon sits beside it outlined.
     """
     ebay_url = _shop_links(m)
+    amazon_url = _amazon_shop_link(m)
     brand, model = esc(m["brand"]), esc(m["model"])
     return f"""<div class="top-cta">
     <a href="{esc(ebay_url)}" rel="sponsored nofollow noopener"
        target="_blank" class="cta-btn cta-primary">Check {brand} {model} prices on eBay</a>
-    <span class="cta-disc">Affiliate link &mdash; we may earn a commission at no extra cost to you.</span>
+    <a href="{esc(amazon_url)}" rel="sponsored nofollow noopener"
+       target="_blank" class="cta-btn cta-secondary">Amazon</a>
+    <span class="cta-disc">Affiliate links &mdash; we may earn a commission at no extra cost to you.</span>
   </div>"""
 
 
@@ -1859,12 +1892,12 @@ def shop_block(m):
     """Affiliate shop links for a model page."""
     ebay_url = _shop_links(m)
     brand, model = esc(m["brand"]), esc(m["model"])
-    buttons = _shop_buttons(ebay_url)
+    buttons = _shop_buttons(ebay_url, _amazon_shop_link(m))
 
     noun = f"{WOOD_NOUN[m['club_type']]}s" if is_wood(m) else "sets"
     return f"""<div id="shop-block">
   <h2>Shop {brand} {model}</h2>
-  <p class="shop-lede">Compare prices for new and used {noun} on eBay:</p>
+  <p class="shop-lede">Compare prices for new and used {noun} on eBay and Amazon:</p>
   <div class="shop-links">{buttons}</div>
   {AFFILIATE_DISCLOSURE}
   </div>"""
@@ -1913,14 +1946,18 @@ def _sticky_link(ebay_url, text="See eBay listings"):
 
 def sticky_bar(m):
     """Floating bottom bar that appears once the main shop block scrolls away."""
-    return _sticky_bar_shell(f"Shop {m['brand']} {m['model']}",
-                             _sticky_link(_shop_links(m)))
+    links = (_sticky_link(_shop_links(m))
+             + _sticky_link(_amazon_shop_link(m), "Amazon"))
+    return _sticky_bar_shell(f"Shop {m['brand']} {m['model']}", links,
+                             extra_class="sticky-bar-two", two_links=True)
 
 
 def guide_shop_block(heading, query, lede):
     """Affiliate shop block for guide/aggregation pages (drivers, wedges)."""
     ebay_url = _ebay_url(query)
-    buttons = _shop_buttons(ebay_url)
+    buttons = _shop_buttons(ebay_url, _amazon_url(query))
+    # Call-site ledes predate the Amazon button; name both retailers.
+    lede = lede.replace(" on eBay:", " on eBay and Amazon:")
     return f"""<div id="shop-block">
   <h2>{esc(heading)}</h2>
   <p class="shop-lede">{esc(lede)}</p>
@@ -1931,7 +1968,10 @@ def guide_shop_block(heading, query, lede):
 
 def guide_sticky_bar(label, query):
     """Floating bottom bar for guide/aggregation pages."""
-    return _sticky_bar_shell(label, _sticky_link(_ebay_url(query)))
+    links = (_sticky_link(_ebay_url(query))
+             + _sticky_link(_amazon_url(query), "Amazon"))
+    return _sticky_bar_shell(label, links,
+                             extra_class="sticky-bar-two", two_links=True)
 
 
 def compare_shop_block(a, b):
@@ -1946,10 +1986,12 @@ def compare_shop_block(a, b):
         f'<a href="{esc(_shop_links(m))}" rel="sponsored nofollow noopener" '
         f'target="_blank" class="shop-btn shop-ebay shop-btn-primary">'
         f'Shop {esc(m["brand"])} {esc(m["model"])}</a>'
+        for m in (a, b)) + "".join(
+        _amazon_btn(_amazon_shop_link(m), f"{m['model']} on Amazon")
         for m in (a, b))
     return f"""<div id="shop-block">
   <h2>Shop both models</h2>
-  <p class="shop-lede">Compare prices for new and used {noun} on eBay:</p>
+  <p class="shop-lede">Compare prices for new and used {noun} on eBay and Amazon:</p>
   <div class="shop-links">{buttons}</div>
   {AFFILIATE_DISCLOSURE}
   </div>"""
@@ -1981,7 +2023,7 @@ WAYBACK_RE = re.compile(
 # Only the affiliate partner's domain carries rel="sponsored": other retailer
 # citations (2ndswing.com, globalgolf.com, ...) are plain spec references with
 # no commercial relationship, so "sponsored" would misdescribe them.
-SPONSORED_DOMAINS = {"ebay.com"}
+SPONSORED_DOMAINS = {"ebay.com", "amazon.com"}
 
 
 def _is_sponsored_url(url):
@@ -4502,9 +4544,12 @@ def about_page(brands, models):
   chart and credit it.</p>
 
   <h2 id="affiliate-disclosure">Affiliate disclosure</h2>
-  <p>LoftChart is a participant in the eBay Partner Network. When a page links to
-  eBay, the link may be an affiliate link, which means LoftChart earns a small
-  commission if you make a purchase — at no extra cost to you. This income helps cover the
+  <p>LoftChart is a participant in the eBay Partner Network and the Amazon Services LLC
+  Associates Program, an affiliate advertising program designed to provide a means for
+  sites to earn advertising fees by advertising and linking to Amazon.com. As an Amazon
+  Associate, LoftChart earns from qualifying purchases.</p>
+  <p>When a page links to eBay or Amazon, the link may be an affiliate link, which means
+  LoftChart earns a small commission if you make a purchase — at no extra cost to you. This income helps cover the
   hosting and research costs of maintaining the archive.</p>
   <p>Affiliate relationships have no influence on which models are listed, which
   specifications are published or how the data is presented. Every chart on this site
@@ -4598,7 +4643,8 @@ def privacy_page(brands):
 
   <h2>Outbound links and affiliate programmes</h2>
   <p>Pages may link to retailers, auction sites and archived sources. Some of these links are
-  affiliate links: LoftChart participates in the eBay Partner Network. When you click an
+  affiliate links: LoftChart participates in the eBay Partner Network and the Amazon
+  Associates Program. When you click an
   affiliate link, the partner may set
   cookies or collect information in accordance with its own privacy policy in order to
   attribute a referral. LoftChart receives only aggregate reporting (such as the number of

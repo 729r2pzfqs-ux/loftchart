@@ -761,6 +761,18 @@ table.specs tr.loft-group td { border-top: 2px solid var(--border); }
   transform: translateY(-1px);
   box-shadow: 0 4px 14px rgba(27,67,50,.22);
 }
+.cta-secondary {
+  background: var(--surface);
+  color: var(--green);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.cta-secondary:hover {
+  color: var(--green);
+  border-color: var(--green-light);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
 .cta-disc {
   font-size: .72rem;
   color: var(--text-muted);
@@ -821,6 +833,10 @@ table.specs tr.loft-group td { border-top: 2px solid var(--border); }
 .shop-ebay::before {
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 4A2.5 2.5 0 0 0 0 6.5v3A2.5 2.5 0 0 0 2.5 12h2a2.5 2.5 0 0 0 2.12-1.18L8 8.5l1.38 2.32A2.5 2.5 0 0 0 11.5 12h2a2.5 2.5 0 0 0 2.5-2.5v-3A2.5 2.5 0 0 0 13.5 4h-2a2.5 2.5 0 0 0-2.12 1.18L8 7.5 6.62 5.18A2.5 2.5 0 0 0 4.5 4z'/%3E%3C/svg%3E");
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 4A2.5 2.5 0 0 0 0 6.5v3A2.5 2.5 0 0 0 2.5 12h2a2.5 2.5 0 0 0 2.12-1.18L8 8.5l1.38 2.32A2.5 2.5 0 0 0 11.5 12h2a2.5 2.5 0 0 0 2.5-2.5v-3A2.5 2.5 0 0 0 13.5 4h-2a2.5 2.5 0 0 0-2.12 1.18L8 7.5 6.62 5.18A2.5 2.5 0 0 0 4.5 4z'/%3E%3C/svg%3E");
+}
+.shop-amazon::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .49.4L2.89 3H14.5a.5.5 0 0 1 .49.6l-1.5 6a.5.5 0 0 1-.49.4H4.5a.5.5 0 0 1-.49-.4L1.61 2H.5a.5.5 0 0 1-.5-.5zM5 12a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm7 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .49.4L2.89 3H14.5a.5.5 0 0 1 .49.6l-1.5 6a.5.5 0 0 1-.49.4H4.5a.5.5 0 0 1-.49-.4L1.61 2H.5a.5.5 0 0 1-.5-.5zM5 12a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm7 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z'/%3E%3C/svg%3E");
 }
 .shop-btn-primary {
   background: var(--green);
@@ -920,7 +936,7 @@ table.specs tr.loft-group td { border-top: 2px solid var(--border); }
     min-width: 0;
     flex: 1 1 auto;
   }
-  /* Compare pages carry two model buttons; the label is what gives way. */
+  /* Two-button bars (eBay + Amazon, or two compare models): the label gives way. */
   .sticky-bar-two .sticky-bar-label { display: none; }
 }
 @media print { .sticky-bar, #shop-block, .top-cta { display: none; } }
