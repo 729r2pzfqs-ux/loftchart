@@ -741,7 +741,7 @@ def head(title, desc, path, ld=None, og_type="website", noindex=False,
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/style.css?v=8">
+<link rel="stylesheet" href="/css/style.css?v=9">
 {ldblocks}
 {consent}
 {adsense}
@@ -1853,15 +1853,13 @@ def _amazon_shop_link(m):
 
 def _amazon_btn(amazon_url, text="Search Amazon"):
     return (f'<a href="{esc(amazon_url)}" rel="sponsored nofollow noopener" '
-            f'target="_blank" class="shop-btn shop-amazon">{esc(text)}</a>')
+            f'target="_blank" class="shop-btn shop-amazon shop-btn-primary">{esc(text)}</a>')
 
 
 def _shop_buttons(ebay_url, amazon_url):
     """The eBay + Amazon buttons shared by the model and guide shop blocks.
 
-    eBay keeps the primary (solid, highest-contrast) treatment: the archive is
-    mostly discontinued sets, which the used market carries best. Amazon is
-    the secondary, outlined option. Labels carry a verb — a retailer name
+    Both get the same primary (solid, highest-contrast) treatment. Labels carry a verb — a retailer name
     alone reads as a citation, not something to click.
     """
     return (f'<a href="{esc(ebay_url)}" rel="sponsored nofollow noopener" '
@@ -1874,7 +1872,7 @@ def top_cta(m):
 
     The main shop block sits below the spec table, which puts it under the
     fold on every page; this strip is the above-the-fold entry point. One
-    eBay button keeps the primary treatment, Amazon sits beside it outlined.
+    eBay and Amazon buttons share the same primary treatment.
     """
     ebay_url = _shop_links(m)
     amazon_url = _amazon_shop_link(m)
@@ -1883,7 +1881,7 @@ def top_cta(m):
     <a href="{esc(ebay_url)}" rel="sponsored nofollow noopener"
        target="_blank" class="cta-btn cta-primary">Check {brand} {model} prices on eBay</a>
     <a href="{esc(amazon_url)}" rel="sponsored nofollow noopener"
-       target="_blank" class="cta-btn cta-secondary">Amazon</a>
+       target="_blank" class="cta-btn cta-primary">Check prices on Amazon</a>
     <span class="cta-disc">Affiliate links &mdash; we may earn a commission at no extra cost to you.</span>
   </div>"""
 
