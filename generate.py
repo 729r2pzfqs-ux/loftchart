@@ -741,7 +741,7 @@ def head(title, desc, path, ld=None, og_type="website", noindex=False,
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/style.css?v=9">
+<link rel="stylesheet" href="/css/style.css?v=10">
 {ldblocks}
 {consent}
 {adsense}
@@ -1901,21 +1901,38 @@ def shop_block(m):
   </div>"""
 
 
-# Shown/hidden against the main shop block's visibility; shared by every
-# sticky bar variant, so it lives outside the f-strings.
+# Top bar (the bottom is left to AdSense anchor ads and the consent banner). Shown
+# once the reader is past the top CTA (or the first screen), hidden while the main
+# shop block is in view, closed for the rest of the visit once dismissed. Shared by
+# every sticky bar variant, so it lives outside the f-strings.
 STICKY_SCRIPT = """<script>
 (function(){
   var bar=document.getElementById('sticky-bar'),
       block=document.getElementById('shop-block'),
-      closed=false;
+      top=document.querySelector('.top-cta'),
+      h=document.querySelector('header'),
+      past=false, inView=false;
   if(!bar||!block) return;
+  try{ if(sessionStorage.getItem('stickyBarClosed')) return; }catch(e){}
+  function upd(){ bar.hidden=!(past&&!inView); }
+  function place(){
+    var t=0;
+    if(h){ var c=getComputedStyle(h).position; if(c==='sticky'||c==='fixed') t=h.offsetHeight; }
+    bar.style.top=t+'px';
+  }
+  function scrolled(){
+    var p=top ? top.getBoundingClientRect().bottom<0 : window.scrollY>window.innerHeight*0.6;
+    if(p!==past){ past=p; upd(); }
+  }
+  place(); window.addEventListener('resize',place);
+  window.addEventListener('scroll',scrolled,{passive:true}); scrolled();
   bar.querySelector('.sticky-bar-close').addEventListener('click',function(){
-    bar.hidden=true; closed=true;
+    bar.parentNode.removeChild(bar);
+    try{ sessionStorage.setItem('stickyBarClosed','1'); }catch(e){}
   });
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(entries){
-      if(closed) return;
-      bar.hidden=entries[0].isIntersecting;
+      inView=entries[0].isIntersecting; upd();
     },{threshold:0}).observe(block);
   }
 })();
@@ -1943,7 +1960,7 @@ def _sticky_link(ebay_url, text="See eBay listings"):
 
 
 def sticky_bar(m):
-    """Floating bottom bar that appears once the main shop block scrolls away."""
+    """Floating top bar; see STICKY_SCRIPT for when it shows."""
     links = (_sticky_link(_shop_links(m))
              + _sticky_link(_amazon_shop_link(m), "Amazon"))
     return _sticky_bar_shell(f"Shop {m['brand']} {m['model']}", links,
@@ -1965,7 +1982,7 @@ def guide_shop_block(heading, query, lede):
 
 
 def guide_sticky_bar(label, query):
-    """Floating bottom bar for guide/aggregation pages."""
+    """Floating top bar for guide/aggregation pages."""
     links = (_sticky_link(_ebay_url(query))
              + _sticky_link(_amazon_url(query), "Amazon"))
     return _sticky_bar_shell(label, links,
@@ -1996,7 +2013,7 @@ def compare_shop_block(a, b):
 
 
 def compare_sticky_bar(a, b):
-    """Floating bottom bar for compare pages — one eBay link per model.
+    """Floating top bar for compare pages — one eBay link per model.
 
     Model names alone keep the two buttons short enough to sit side by side;
     the sticky-bar-two class drops the label on narrow screens so neither

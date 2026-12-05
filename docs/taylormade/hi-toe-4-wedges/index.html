@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/style.css?v=9">
+<link rel="stylesheet" href="/css/style.css?v=10">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://loftchart.com/"},{"@type":"ListItem","position":2,"name":"TaylorMade","item":"https://loftchart.com/taylormade/"},{"@type":"ListItem","position":3,"name":"Hi-Toe 4 Wedges"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"TaylorMade Hi-Toe 4 Wedges Specifications","description":"TaylorMade Hi-Toe 4 wedge specs: 50°–60°, 17 loft/bounce/grind options. Full option chart with 5 grinds, bounce angles and availability at every loft.","datePublished":"2026-10-22","dateModified":"2026-10-22","mainEntityOfPage":{"@type":"WebPage","@id":"https://loftchart.com/taylormade/hi-toe-4-wedges/"},"author":{"@type":"Organization","name":"LoftChart","url":"https://loftchart.com"},"publisher":{"@type":"Organization","name":"LoftChart","url":"https://loftchart.com"},"about":{"@type":"Thing","name":"TaylorMade Hi-Toe 4 Wedges"},"keywords":"TaylorMade, Hi-Toe 4, wedges, wedge, loft, bounce, grind, specifications"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What lofts does the TaylorMade Hi-Toe 4 come in?","acceptedAnswer":{"@type":"Answer","text":"50 to 60 degrees in 2-degree steps — 17 loft, bounce and grind combinations in all."}},{"@type":"Question","name":"What grinds does the Hi-Toe 4 offer?","acceptedAnswer":{"@type":"Answer","text":"Five milled All Terrain soles: ATS standard at every loft, ATV (56-60), the new triple-sole ATX (56-60), low-bounce ATC (58-60) and the wide ATW (56-60)."}},{"@type":"Question","name":"What changed from the Hi-Toe 3 to the Hi-Toe 4?","acceptedAnswer":{"@type":"Answer","text":"Spin Tread laser milling was added to the raw face, the back-sole cavities shrank to a cleaner single pocket, and the three-bounce lineup was replaced by five All Terrain grinds — 17 combinations against the Hi-Toe 3's 10."}}]}</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','wait_for_update':500,'region':['BE','BG','CZ','DK','DE','EE','IE','GR','ES','FR','HR','IT','CY','LV','LT','LU','HU','MT','NL','AT','PL','PT','RO','SI','SK','FI','SE','GB','CH','IS','LI','NO']});gtag('consent','default',{'analytics_storage':'granted','ad_storage':'granted','ad_user_data':'granted','ad_personalization':'granted'});</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5861928596436289" crossorigin="anonymous"></script>
@@ -114,15 +114,30 @@
 (function(){
   var bar=document.getElementById('sticky-bar'),
       block=document.getElementById('shop-block'),
-      closed=false;
+      top=document.querySelector('.top-cta'),
+      h=document.querySelector('header'),
+      past=false, inView=false;
   if(!bar||!block) return;
+  try{ if(sessionStorage.getItem('stickyBarClosed')) return; }catch(e){}
+  function upd(){ bar.hidden=!(past&&!inView); }
+  function place(){
+    var t=0;
+    if(h){ var c=getComputedStyle(h).position; if(c==='sticky'||c==='fixed') t=h.offsetHeight; }
+    bar.style.top=t+'px';
+  }
+  function scrolled(){
+    var p=top ? top.getBoundingClientRect().bottom<0 : window.scrollY>window.innerHeight*0.6;
+    if(p!==past){ past=p; upd(); }
+  }
+  place(); window.addEventListener('resize',place);
+  window.addEventListener('scroll',scrolled,{passive:true}); scrolled();
   bar.querySelector('.sticky-bar-close').addEventListener('click',function(){
-    bar.hidden=true; closed=true;
+    bar.parentNode.removeChild(bar);
+    try{ sessionStorage.setItem('stickyBarClosed','1'); }catch(e){}
   });
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(entries){
-      if(closed) return;
-      bar.hidden=entries[0].isIntersecting;
+      inView=entries[0].isIntersecting; upd();
     },{threshold:0}).observe(block);
   }
 })();

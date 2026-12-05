@@ -855,16 +855,16 @@ table.specs tr.loft-group td { border-top: 2px solid var(--border); }
   .shop-btn { justify-content: center; }
 }
 
-/* ---------- sticky shop bar ---------- */
+/* ---------- sticky shop bar (top) ---------- */
 
 .sticky-bar {
   position: fixed;
-  bottom: 0;
+  top: 0;
   left: 0;
   right: 0;
-  z-index: 50;
+  z-index: 40;
   background: var(--green);
-  box-shadow: 0 -2px 12px rgba(0,0,0,.18);
+  box-shadow: 0 2px 12px rgba(0,0,0,.18);
   transition: transform .25s ease;
 }
 .sticky-bar[hidden] { display: none; }
