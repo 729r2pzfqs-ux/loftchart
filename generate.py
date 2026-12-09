@@ -4769,6 +4769,22 @@ def redirect_pages():
 """)
 
 
+    # Mediavine's site settings list the privacy policy as /privacy.html; the
+    # page lives at /privacy/, so that URL forwards there instead of 404ing.
+    write("privacy.html", """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Privacy Policy</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0;url=/privacy/">
+<link rel="canonical" href="{SITE}/privacy/">
+</head>
+<body><p>The privacy policy is at <a href="/privacy/">{SITE}/privacy/</a>.</p></body>
+</html>
+""".replace("{SITE}", SITE))
+
+
 # --------------------------------------------------------------------------
 # wedge loft guides
 #
