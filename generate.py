@@ -32,7 +32,11 @@ SITE_NAME = "LoftChart"
 # collects nothing in return.
 GA_ID = "G-0LYNSK0WVL"
 GA_ENABLED = bool(GA_ID) and GA_ID != "G-XXXXXXXXXX"
-ADSENSE_CLIENT = "ca-pub-5861928596436289"
+# Mediavine ad wrapper (loftchart.com accepted Dec 2026; replaces AdSense).
+# It also loads Mediavine's CMP. Placed just before </head>, as the Mediavine
+# dashboard recommends; the consent defaults stay the first script, so gtag
+# still waits for the CMP in the EEA/UK/CH. Set to "" to drop ads entirely.
+MEDIAVINE_SRC = "//scripts.scriptwrapper.com/tags/81dd2a93-c0c7-4038-a76c-c45ed808bcfe.js"
 
 # Affiliate programme IDs. Set an ID to enable tracked links for that
 # partner; leave empty to use plain search links instead. eBay and Amazon are
@@ -93,7 +97,7 @@ HUB_REVIEWED = "2026-10-24"
 # re-checks the prose claims and curated bands around those tables.
 KNOWLEDGE_PUBLISHED = "2026-10-26"
 KNOWLEDGE_REVIEWED = "2026-10-26"
-PRIVACY_UPDATED = "2026-10-11"
+PRIVACY_UPDATED = "2026-12-09"
 
 # A model with no discontinuation year is only described as current when its
 # file carries `current_as_of` — the month someone last confirmed it was still
@@ -684,15 +688,16 @@ def head(title, desc, path, ld=None, og_type="website", noindex=False,
     ldblocks = "".join(ldjson(o) for o in (ld or []))
     # Consent mode: deny every signal for EEA/UK/CH visitors until the CMP
     # grants it, and grant by default everywhere else. This has to be the first
-    # tag in the head - AdSense delivers the consent UI at runtime via
-    # adsbygoogle.js, so both that script and gtag must already see a default on
-    # the dataLayer, and once a tag has fired without one the hit has already
-    # gone out. The dataLayer/gtag stub is therefore defined here rather than
-    # alongside the config call below. wait_for_update holds the tags for 500ms
-    # so the CMP's update lands before the first hit; it only applies to the
-    # regional call, since the fallback is already granted and has nothing to
-    # wait for. The regional call is emitted first so the narrower rule is on
-    # the dataLayer before the catch-all.
+    # tag in the head - Mediavine's script wrapper runs the consent UI (its CMP)
+    # and gtag must already see a default on the dataLayer, since once a tag has
+    # fired without one the hit has already gone out. The dataLayer/gtag stub is
+    # therefore defined here rather than alongside the config call below.
+    # wait_for_update holds the tags for 500ms so the CMP's update lands before
+    # the first hit; it only applies to the regional call, since the fallback is
+    # already granted and has nothing to wait for. The regional call is emitted
+    # first so the narrower rule is on the dataLayer before the catch-all. The
+    # default_consent event is what Mediavine's consent-mode guide pushes after
+    # the defaults.
     consent = (
         "<script>window.dataLayer=window.dataLayer||[];"
         "function gtag(){dataLayer.push(arguments);}"
@@ -702,16 +707,17 @@ def head(title, desc, path, ld=None, og_type="website", noindex=False,
         f"'region':{CONSENT_REGION_JS}}});"
         "gtag('consent','default',{'analytics_storage':'granted',"
         "'ad_storage':'granted','ad_user_data':'granted',"
-        "'ad_personalization':'granted'});</script>"
+        "'ad_personalization':'granted'});"
+        "dataLayer.push({'event':'default_consent'});</script>"
     ) if GA_ENABLED else ""
     analytics = (
         f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>\n'
         f"<script>gtag('js',new Date());gtag('config','{GA_ID}');</script>"
     ) if GA_ENABLED else ""
-    adsense = (
-        '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
-        f'?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>'
-    ) if ADSENSE_CLIENT else ""
+    ads = (
+        '<script type="text/javascript" async="async" data-noptimize="1" '
+        f'data-cfasync="false" src="{MEDIAVINE_SRC}"></script>'
+    ) if MEDIAVINE_SRC else ""
     robots = '<meta name="robots" content="noindex,follow">' if noindex else ""
     # Googlebot-only noindex keeps a page out of Google while leaving it
     # crawlable, linkable and indexable by other engines.
@@ -741,12 +747,12 @@ def head(title, desc, path, ld=None, og_type="website", noindex=False,
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/style.css?v=10">
+<link rel="stylesheet" href="/css/style.css?v=11">
 {ldblocks}
 {consent}
-{adsense}
 {analytics}
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="Q1ltvzQDnlsCUSrZfvGd0g" async></script>
+{ads}
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -1901,7 +1907,7 @@ def shop_block(m):
   </div>"""
 
 
-# Top bar (the bottom is left to AdSense anchor ads and the consent banner). Shown
+# Top bar (the bottom is left to Mediavine's adhesion ad and the consent banner). Shown
 # once the reader is past the top CTA (or the first screen), hidden while the main
 # shop block is in view, closed for the rest of the visit once dismissed. Shared by
 # every sticky bar variant, so it lives outside the f-strings.
@@ -4602,17 +4608,23 @@ def privacy_page(brands):
   <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google Analytics opt-out
   browser add-on</a>, or by blocking cookies in your browser settings.</p>""" if GA_ENABLED else """  <p>We do not run analytics on this site. No analytics or advertising cookies are set, and
   we do not build any profile of you or your visit.</p>"""
+    # Mediavine's required disclosure, verbatim from
+    # help.mediavine.com/privacy-policy-language. Their Privacy Policy Health
+    # Check matches the heading and version, so do not reword it.
     advertising_section = """  <h2>Advertising</h2>
-  <p>We use Google AdSense to show ads. Google and its partners use cookies to serve ads
-  based on your prior visits to this and other websites. Google&rsquo;s use of advertising
-  cookies enables it and its partners to serve ads based on your visits to this site and/or
-  other sites on the Internet. You can opt out of personalised advertising in
-  <a href="https://adssettings.google.com" rel="noopener">Google&rsquo;s Ads Settings</a>,
-  or opt out of some third-party vendors&rsquo; use of cookies for personalised advertising at
-  <a href="https://www.aboutads.info/choices/" rel="noopener">aboutads.info</a>. See
-  <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google
-  uses information from sites that use its services</a>.</p>
-""" if ADSENSE_CLIENT else ""
+  <p>Ads on this site are served by Mediavine. In the EEA, the UK and Switzerland, Mediavine&rsquo;s
+  consent banner asks for your choice before any personalised advertising or analytics
+  storage is used.</p>
+  <h3>Mediavine Programmatic Advertising (Ver 1.1)</h3>
+  <p>The Website works with Mediavine to manage third-party interest-based advertising appearing on the Website. Mediavine serves content and advertisements when you visit the Website, which may use first and third-party cookies. A cookie is a small text file which is sent to your computer or mobile device (referred to in this policy as a “device”) by the web server so that a website can remember some information about your browsing activity on the Website.</p>
+  <p>First party cookies are created by the website that you are visiting. A third-party cookie is frequently used in behavioral advertising and analytics and is created by a domain other than the website you are visiting. Third-party cookies, tags, pixels, beacons and other similar technologies (collectively, “Tags”) may be placed on the Website to monitor interaction with advertising content and to target and optimize advertising. Each internet browser has functionality so that you can block both first and third-party cookies and clear your browser’s cache. The "help" feature of the menu bar on most browsers will tell you how to stop accepting new cookies, how to receive notification of new cookies, how to disable existing cookies and how to clear your browser’s cache. For more information about cookies and how to disable them, you can consult the information at <a href="https://www.allaboutcookies.org/manage-cookies/" target="_blank" rel="noreferrer noopener nofollow">All About Cookies</a>.</p>
+  <p>Without cookies you may not be able to take full advantage of the Website content and features. Please note that rejecting cookies does not mean that you will no longer see ads when you visit our Site. In the event you opt-out, you will still see non-personalized advertisements on the Website.</p>
+  <p>The Website collects the following data using a cookie when serving personalized ads:</p>
+  <ul><li>IP Address</li><li>Operating System type</li><li>Operating System version</li><li>Device Type</li><li>Language of the website</li><li>Web browser type</li><li>Email (in hashed form)</li></ul>
+  <p>Mediavine Partners (companies listed below with whom Mediavine shares data) may also use this data to link to other end user information the partner has independently collected to deliver targeted advertisements. Mediavine Partners may also separately collect data about end users from other sources, such as advertising IDs or pixels, and link that data to data collected from Mediavine publishers in order to provide interest-based advertising across your online experience, including devices, browsers and apps. This data includes usage data, cookie information, device information, information about interactions between users and advertisements and websites, geolocation data, traffic data, and information about a visitor’s referral source to a particular website. Mediavine Partners may also create unique IDs to create audience segments, which are used to provide targeted advertising.</p>
+  <p>If you would like more information about this practice and to know your choices to opt-in or opt-out of this data collection, please visit <a href="https://thenai.org/opt-out/" target="_blank" rel="noreferrer noopener nofollow">National Advertising Initiative opt out page</a>. You may also visit <a href="http://optout.aboutads.info/#/" target="_blank" rel="noreferrer noopener nofollow">Digital Advertising Alliance website</a> and <a href="http://optout.networkadvertising.org/#" target="_blank" rel="noreferrer noopener nofollow">Network Advertising Initiative website</a> to learn more information about interest-based advertising. You may download the AppChoices app at <a href="https://youradchoices.com/appchoices" target="_blank" rel="noreferrer noopener nofollow">Digital Advertising Alliance’s AppChoices app</a> to opt out in connection with mobile apps, or use the platform controls on your mobile device to opt out.</p>
+  <p>For specific information about Mediavine Partners, the data each collects and their data collection and privacy policies, please visit <a href="https://www.mediavine.com/ad-partners/" target="_blank" rel="noreferrer noopener nofollow">Mediavine Partners</a>.</p>
+""" if MEDIAVINE_SRC else ""
     body = f"""{nav}
 <div class="wrap narrow">
   <div class="page-head">
