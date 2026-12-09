@@ -1,1 +1,3 @@
-google.com, pub-5861928596436289, DIRECT, f08c47fec0942fa0
+# loftchart.com ads are served by Mediavine.
+# Mediavine ads.txt is served via a Cloudflare 301 redirect from /ads.txt to
+# https://adstxt.mediavine.com/sites/<SITE ID>/ads.txt (Site ID: Mediavine dashboard > Settings > Ad Setup).
