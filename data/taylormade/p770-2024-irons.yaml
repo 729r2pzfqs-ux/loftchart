@@ -1,7 +1,7 @@
 brand: TaylorMade
 brand_slug: taylormade
-model: P770 (2025)
-slug: p770-2025-irons
+model: P770 (2024)
+slug: p770-2024-irons
 club_type: irons
 year_introduced: 2024
 year_discontinued: null
@@ -21,9 +21,8 @@ description: >
   against 46 and 51, and the 3- and 4-irons half a degree, while the 5-iron
   through 9-iron chart is unchanged, 33 degrees at the 7-iron. TaylorMade
   announced it alongside the P7CB on 31 July 2024 with retail from 6 September
-  2024; it is marketed for the 2024/25 season and commonly catalogued as the
-  2025 P770, so year_introduced records the 2024 announcement per this
-  database's convention. Figures are the men's standard right-handed steel
+  2024; it is marketed for the 2024/25 season and US retailers sell it as the
+  2024 P770, the name used here. Figures are the men's standard right-handed steel
   build.
 specs:
   - club: "3"
@@ -90,12 +89,12 @@ related_models:
   - slug: "taylormade/p790-2025-irons"
     label: "Distance sibling: TaylorMade P790 (2025)"
 faq:
-  - q: "What is the loft of a TaylorMade P770 (2025) 7-iron?"
-    a: "The 2025-generation P770 7-iron has a loft of 33 degrees, a lie of 62.5 degrees and a steel-shaft length of 37.00 inches — the same 7-iron chart every P770 generation has used."
-  - q: "Did the P770 lofts change for the 2025 generation?"
+  - q: "What is the loft of a TaylorMade P770 (2024) 7-iron?"
+    a: "The 2024 P770 7-iron has a loft of 33 degrees, a lie of 62.5 degrees and a steel-shaft length of 37.00 inches — the same 7-iron chart every P770 generation has used."
+  - q: "Did the P770 lofts change for the 2024 generation?"
     a: "Only at the ends of the set. The pitching wedge strengthens from 46 to 45 degrees and the approach wedge from 51 to 50, while the 3-iron goes from 19.5 to 19 and the 4-iron from 22.5 to 22. The 5-iron through 9-iron, including the 33-degree 7-iron, carry over from the 2023 model."
-  - q: "When was the 2025 TaylorMade P770 released?"
-    a: "TaylorMade announced it with the P7CB on 31 July 2024, with preorders the same day at $1,399.99 for a seven-piece set and retail from 6 September 2024. It is marketed as the 2024/25 model and widely catalogued as the 2025 P770."
-  - q: "How do the 2025 P770 lofts compare with the 2025 P790?"
+  - q: "When was the 2024 TaylorMade P770 released?"
+    a: "TaylorMade announced it with the P7CB on 31 July 2024, with preorders the same day at $1,399.99 for a seven-piece set and retail from 6 September 2024. It is marketed as the 2024/25 model; US retailers list it as the 2024 P770, though some catalogues call it the 2025 P770."
+  - q: "How do the 2024 P770 lofts compare with the 2025 P790?"
     a: "The P770 is about three degrees weaker through the middle of the set — a 33-degree 7-iron against the 2025 P790's 30 — and one degree weaker at the pitching wedge, 45 degrees against 44."
 confidence: medium

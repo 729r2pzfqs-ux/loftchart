@@ -3039,11 +3039,11 @@ POPULAR_COMPARES = [
     "titleist-t200-2023-vs-t350",
     "titleist-620-cb-vs-620-mb",
     "titleist-620-cb-vs-t100",
-    "taylormade-p770-2025-vs-p790-2025",
+    "taylormade-p770-2024-vs-p790-2025",
     "taylormade-p770-2023-vs-p790-2023",
     "taylormade-p790-2023-vs-p790-2025",
     "taylormade-p7mb-2023-vs-p7mc-2023",
-    "taylormade-p770-2025-vs-p7cb",
+    "taylormade-p770-2024-vs-p7cb",
     "taylormade-stealth-vs-qi",
     "ping-g430-vs-g440",
     "ping-g425-vs-g430",
@@ -3132,6 +3132,41 @@ def shared_ref_club(aspec, bspec):
     return common[len(common) // 2] if common else None
 
 
+GAP_WEDGE_KEYS = ("UW", "GW", "AW", "A")
+
+
+def set_gap_wedge(spec):
+    """The set's own gap wedge (the first club after the PW), if it has one."""
+    for c in GAP_WEDGE_KEYS:
+        if spec.get(c, {}).get("loft") is not None:
+            return c
+    return None
+
+
+def loft_direction(aspec, bspec):
+    """How b's lofts run against a's: 'stronger', 'weaker' or 'mixed'.
+
+    One answer for every place a compare page states it (analysis, FAQ and
+    verdict). The reference club (usually the 7-iron) and the set average must
+    agree; when they point opposite ways the honest answer is "mixed", which is
+    what produced self-contradicting pages before.
+    """
+    ref = shared_ref_club(aspec, bspec)
+    shared = [c for c in aspec if c in bspec
+              and aspec[c].get("loft") is not None and bspec[c].get("loft") is not None]
+    if not ref or not shared:
+        return None
+    d_ref = bspec[ref]["loft"] - aspec[ref]["loft"]
+    avg = sum(bspec[c]["loft"] - aspec[c]["loft"] for c in shared) / len(shared)
+    if d_ref == 0 and abs(avg) < 0.25:
+        return None
+    if d_ref < 0 and avg <= 0 or d_ref == 0 and avg < 0:
+        return "stronger"
+    if d_ref > 0 and avg >= 0 or d_ref == 0 and avg > 0:
+        return "weaker"
+    return "mixed"
+
+
 def carry_yards(deg):
     """Rule of thumb: one degree of loft is worth 3-4 yards of carry."""
     lo, hi = round(deg * 3), round(deg * 4)
@@ -3215,11 +3250,28 @@ def compare_analysis(a, b, label_a, label_b, aspec, bspec, generation=False):
                 else:
                     text += "."
             if "PW" in shared and deltas["PW"]:
-                pw = min(aspec["PW"]["loft"], bspec["PW"]["loft"])
-                text += (f" The pitching wedges are {num(aspec['PW']['loft'])}° and "
-                         f"{num(bspec['PW']['loft'])}°; the stronger one leaves a "
-                         f"{num(round(abs(50 - pw), 1))}° jump to a 50° gap wedge, which "
-                         f"matters when planning wedge gapping.")
+                ga, gb = set_gap_wedge(aspec), set_gap_wedge(bspec)
+                pwa, pwb = aspec["PW"]["loft"], bspec["PW"]["loft"]
+                text += (f" The pitching wedges are {num(pwa)}° and {num(pwb)}°")
+                if ga and gb:
+                    # Both sets carry their own gap wedge: the honest number is
+                    # each set's own PW-to-gap step, not a jump to a generic 50°.
+                    sa = round(aspec[ga]["loft"] - pwa, 1)
+                    sb = round(bspec[gb]["loft"] - pwb, 1)
+                    if sa == sb:
+                        text += (f", and each set's own gap wedge sits {num(sa)}° above "
+                                 f"its pitching wedge, so wedge gapping works the same way "
+                                 f"in both.")
+                    else:
+                        text += (f". Each set includes its own gap wedge, {num(sa)}° above "
+                                 f"the PW in the {label_a} and {num(sb)}° above it in the "
+                                 f"{label_b}, which matters when planning the wedges below.")
+                else:
+                    pw = min(pwa, pwb)
+                    step = round(abs(50 - pw), 1)
+                    text += (f"; paired with a typical 50° gap wedge, the stronger one "
+                             f"leaves a {num(step)}° step, which matters when planning "
+                             f"wedge gapping.")
             paras.append(text)
 
         lie_a, lie_b = aspec[ref].get("lie"), bspec[ref].get("lie")
@@ -3372,6 +3424,14 @@ def compare_analysis(a, b, label_a, label_b, aspec, bspec, generation=False):
             ans = (f"No. Both have a {num(la)}° {noun} and the same loft on every club "
                    f"they share, so neither is stronger lofted. The difference is in "
                    f"construction and feel.")
+        elif loft_direction(aspec, bspec) == "mixed":
+            st = full_a if d > 0 else label_b
+            ot = label_b if d > 0 else full_a
+            ans = (f"Only partly. At the {noun} the {st} is stronger ({num(min(la, lb))}° "
+                   f"against {num(max(la, lb))}°, worth {carry_yards(abs(d))} of carry), "
+                   f"but averaged across all the clubs both sets share the {ot} "
+                   f"is stronger, so neither set is stronger throughout. Compare the full "
+                   f"table above club by club.")
         elif d > 0:
             ans = (f"Yes. The {full_a} {noun} is {num(la)}° against {num(lb)}° for the "
                    f"{label_b}, {num(abs(d))}° stronger, which is worth "
@@ -4063,16 +4123,15 @@ def compare_page(a, b, brands, indexed=False, generation=False):
 
     # verdict text driven by the actual loft deltas
     if diffs:
-        stronger = sum(1 for _, va, vb in diffs if vb < va)
-        weaker = sum(1 for _, va, vb in diffs if vb > va)
-        if stronger > weaker:
-            delta = max(abs(vb - va) for _, va, vb in diffs)
+        direction = loft_direction(aspec, bspec)
+        if direction == "stronger":
+            delta = max(va - vb for _, va, vb in diffs)
             verdict = (f"The {b['model']} is the stronger-lofted set — up to "
                        f"{num(round(delta, 1))}° stronger than the {a['model']} on matching "
                        f"clubs. Expect longer carry per numbered iron but a flatter descent "
                        f"angle; gapping at the wedge end is where that shows up.")
-        elif weaker > stronger:
-            delta = max(abs(vb - va) for _, va, vb in diffs)
+        elif direction == "weaker":
+            delta = max(vb - va for _, va, vb in diffs)
             verdict = (f"The {b['model']} is the weaker-lofted set — up to "
                        f"{num(round(delta, 1))}° weaker than the {a['model']}. That trades "
                        f"raw distance for a steeper landing angle and more predictable "
@@ -4758,6 +4817,11 @@ REDIRECTS = {
     # P770 now pair with those rather than with the 2020 generation.
     "/compare/taylormade-p7mb-vs-p7cb/": "/compare/taylormade-p7mb-2023-vs-p7cb/",
     "/compare/taylormade-p7mc-vs-p770-2023/": "/compare/taylormade-p770-2023-vs-p7mc-2023/",
+    # The 2024 P770 was labelled "(2025)"; US retail and search use 2024.
+    "/taylormade/p770-2025-irons/": "/taylormade/p770-2024-irons/",
+    "/compare/taylormade-p770-2023-vs-p770-2025/": "/compare/taylormade-p770-2023-vs-p770-2024/",
+    "/compare/taylormade-p770-2025-vs-p790-2025/": "/compare/taylormade-p770-2024-vs-p790-2025/",
+    "/compare/taylormade-p770-2025-vs-p7cb/": "/compare/taylormade-p770-2024-vs-p7cb/",
 }
 
 
