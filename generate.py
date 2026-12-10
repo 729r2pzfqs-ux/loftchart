@@ -3101,6 +3101,23 @@ BING_KEEP_COMPARES = {
 }
 
 
+# Hand-written verdicts for the comparisons people search most, kept in
+# data/compare_notes.yaml (slug -> take). Everything else on a compare page is
+# generated from the spec data; this is the part a golfer would get from
+# someone who knows both clubs. The build fails if a note names a slug that
+# no longer exists, so a renamed pair cannot silently lose its note.
+COMPARE_NOTES = yaml.safe_load(
+    open(os.path.join(ROOT, "data", "compare_notes.yaml"), encoding="utf-8")) or {}
+
+
+def compare_take(slug):
+    note = COMPARE_NOTES.get(slug)
+    if not note:
+        return ""
+    return (f'<div class="note"><p><strong>Our take:</strong> {esc(note["take"].strip())}</p>'
+            f'</div>')
+
+
 def on_popular_line(m):
     pat = POPULAR_LINES.get(m["brand_slug"])
     return bool(pat and re.match(pat, m["model"], re.I))
@@ -3305,8 +3322,16 @@ def compare_analysis(a, b, label_a, label_b, aspec, bspec, generation=False):
             longer = label_a if len_a > len_b else label_b
             bits.append(f"the {longer} {noun} is {num(round(abs(len_a - len_b), 2))} "
                         f"inches longer ({num(len_a)}\" vs {num(len_b)}\")")
+        off_a, off_b = aspec[ref].get("offset"), bspec[ref].get("offset")
+        if off_a is not None and off_b is not None and off_a != off_b:
+            more = label_a if off_a > off_b else label_b
+            bits.append(f"the {more} {noun} has more offset ({num(max(off_a, off_b))}\" "
+                        f"against {num(min(off_a, off_b))}\"), which helps square the face "
+                        f"and fight a slice but looks less compact at address")
         if bits and not identical:
             paras[-1] += " Beyond loft, " + "; ".join(bits) + "."
+        elif bits:
+            paras[-1] += " " + "; ".join(bits)[0].upper() + "; ".join(bits)[1:] + "."
 
     # --- set make-up ----------------------------------------------------------
     if a["specs"] and b["specs"]:
@@ -3368,8 +3393,15 @@ def compare_analysis(a, b, label_a, label_b, aspec, bspec, generation=False):
                         f"low and outward, usually giving higher launch and more ball speed "
                         f"on off-centre strikes than the {sd}, at some cost in feel.")
         elif ta["hollow"] and tb["hollow"]:
-            cons.append("Both use hollow-body heads, so both trade a little feel for face "
-                        "flex and launch help.")
+            # When the shared listing already says "hollow body", only the
+            # consequence is new; repeating "both use hollow-body heads" read
+            # as filler.
+            if cons and cons[-1].startswith("Both heads are listed as") and "hollow" in cons[-1]:
+                cons[-1] = cons[-1][:-1] + (", so both trade a little feel for face "
+                                            "flex and launch help.")
+            else:
+                cons.append("Both use hollow-body heads, so both trade a little feel for "
+                            "face flex and launch help.")
         if ta["tungsten"] != tb["tungsten"]:
             tw = label_a if ta["tungsten"] else label_b
             cons.append(f"The {tw} adds tungsten weighting, which lowers the centre of "
@@ -3776,6 +3808,7 @@ def wedge_compare_page(a, b, brands, indexed=False, generation=False):
   {analysis}
 
   <h2>Which should you choose?</h2>
+  {compare_take(slug)}
   <p>{esc(verdict)}</p>
   <p>Both option charts are reproduced in full on their own pages:
   <a href="{a['url']}">{esc(a['brand'])} {esc(a['model'])} specs</a> and
@@ -4030,6 +4063,7 @@ def driver_compare_page(a, b, brands, indexed=False, generation=False):
   {analysis}
 
   <h2>Which should you choose?</h2>
+  {compare_take(slug)}
   <p>{esc(verdict)}</p>
   <p>Both families are charted in full on their own pages:
   <a href="{a['url']}">{esc(a['brand'])} {esc(a['model'])} {WOOD_NOUN[a['club_type']]} specs</a> and
@@ -4203,7 +4237,11 @@ def compare_page(a, b, brands, indexed=False, generation=False):
   {analysis}
 
   <h2>Which should you choose?</h2>
+  {compare_take(slug)}
   <p>{esc(verdict)}</p>
+  <p>To see what either set's lofts mean for your own yardages, enter your 7-iron
+  carry in the <a href="/golf-club-distance-chart/">golf club distance chart and
+  gapping calculator</a>.</p>
   <p>Both charts are reproduced in full on their own pages:
   <a href="{a['url']}">{esc(a['brand'])} {esc(a['model'])} specs</a> and
   <a href="{b['url']}">{esc(b['brand'])} {esc(b['model'])} specs</a>.</p>
@@ -9014,6 +9052,12 @@ def main():
         pairs_built.append((slug, a, b, indexed))
         compares_by_key[a["key"]].append((slug, b))
         compares_by_key[b["key"]].append((slug, a))
+    stale = sorted(set(COMPARE_NOTES) - all_slugs)
+    if stale:
+        print("compare_notes.yaml slugs with no compare page:", file=sys.stderr)
+        for s_ in stale:
+            print("  -", s_, file=sys.stderr)
+        sys.exit(1)
     compares_index(pairs_built, brands)
 
     for m in models:
