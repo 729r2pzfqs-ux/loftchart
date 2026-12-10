@@ -747,7 +747,7 @@ def head(title, desc, path, ld=None, og_type="website", noindex=False,
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/style.css?v=11">
+<link rel="stylesheet" href="/css/style.css?v=12">
 {ldblocks}
 {consent}
 {analytics}
@@ -774,6 +774,9 @@ def head(title, desc, path, ld=None, og_type="website", noindex=False,
       <div class="nav-more">
         <button class="nav-more-btn" type="button" aria-haspopup="true" aria-expanded="false">More</button>
         <div class="nav-more-menu">
+          <a href="/golf-club-distance-chart/">Distance chart</a>
+          <a href="/golf-grip-size-chart/">Grip size</a>
+          <a href="/shaft-flex-chart/">Shaft flex</a>
           <a href="/brands/">Brands</a>
           <a href="/compare/">Compare</a>
           <a href="/years/">Years</a>
@@ -807,6 +810,9 @@ def foot(brands):
           <li><a href="/driver-lofts/">Driver loft chart</a></li>
           <li><a href="/fairway-wood-lofts/">Fairway wood loft chart</a></li>
           <li><a href="/hybrid-lofts/">Hybrid loft chart</a></li>
+          <li><a href="/golf-club-distance-chart/">Club distance chart</a></li>
+          <li><a href="/golf-grip-size-chart/">Grip size chart</a></li>
+          <li><a href="/shaft-flex-chart/">Shaft flex chart</a></li>
           <li><a href="/compare/">Comparisons</a></li>
         </ul>
       </div>
@@ -4496,6 +4502,11 @@ def homepage(brands, models, by_brand):
   <a href="/driver-lofts/">driver loft chart</a>.</p>
   <div class="grid">{driver_home_cards}</div>
 
+  <h2>Distance, grip &amp; flex charts</h2>
+  <p>How far each club should carry and where the gaps in your bag are, which grip size
+  fits your hand, and which shaft flex fits your swing &mdash; each with a calculator.</p>
+  <div class="grid">{fitting_guide_card_items()}</div>
+
   <h2>Loft &amp; spec knowledge guides</h2>
   <p>The questions behind the charts: how iron lofts drifted two club numbers in forty
   years, which hybrid replaces which iron, and what lie angle does to your aim — every
@@ -7538,6 +7549,688 @@ def knowledge_pages(brands, models, iron_models, hybrid_models):
 
 
 # --------------------------------------------------------------------------
+# fitting charts — /golf-club-distance-chart/, /golf-grip-size-chart/,
+# /shaft-flex-chart/
+#
+# The three questions golfers ask right after "what loft is it": how far
+# should each club go, what grip size fits my hand, and which shaft flex
+# fits my swing. None of these can be computed from data/ — the archive
+# holds head specs, not ball flight — so the reference tables come from the
+# published sources named in each page's sources block, and the only
+# archive-derived figures are the iron lofts beside the distance chart.
+# Every table is also rendered as plain HTML so the page answers without
+# JavaScript; the calculators only read the same numbers back.
+# --------------------------------------------------------------------------
+
+FITTING_PUBLISHED = "2026-12-10"
+FITTING_REVIEWED = "2026-12-10"
+
+FITTING_GUIDES = [
+    {"slug": "golf-club-distance-chart",
+     "card_title": "Golf Club Distance Chart",
+     "card_meta": "Distances + gapping tool",
+     "card_spec": "Carry for every club, from a 120-yard to a tour 7-iron"},
+    {"slug": "golf-grip-size-chart",
+     "card_title": "Golf Grip Size Chart",
+     "card_meta": "Hand-size calculator",
+     "card_spec": "Undersize, standard, midsize or jumbo from one measurement"},
+    {"slug": "shaft-flex-chart",
+     "card_title": "Golf Shaft Flex Chart",
+     "card_meta": "Swing-speed calculator",
+     "card_spec": "L, A, R, S or X by driver speed and carry"},
+]
+
+# TrackMan tour averages (2023 season, published 2024), carry in yards and
+# club speed in mph, for the clubs both tours report. Golf Monthly
+# reproduces both tables; the PGA 3-iron is dropped because the LPGA table
+# has none to pair it with.
+DIST_CLUBS = ["Driver", "3-wood", "5-wood", "Hybrid", "4-iron", "5-iron",
+              "6-iron", "7-iron", "8-iron", "9-iron", "PW"]
+DIST_PGA = {"Driver": (115, 282), "3-wood": (110, 249), "5-wood": (106, 236),
+            "Hybrid": (102, 231), "4-iron": (98, 209), "5-iron": (96, 199),
+            "6-iron": (94, 188), "7-iron": (92, 176), "8-iron": (89, 164),
+            "9-iron": (87, 152), "PW": (84, 142)}
+DIST_LPGA = {"Driver": (96, 223), "3-wood": (92, 200), "5-wood": (90, 189),
+             "Hybrid": (87, 178), "4-iron": (82, 175), "5-iron": (81, 166),
+             "6-iron": (80, 155), "7-iron": (78, 143), "8-iron": (76, 133),
+             "9-iron": (74, 123), "PW": (72, 111)}
+# Wedges below the PW, as a share of PW carry: the midpoints of the
+# average-amateur bands on the wedge loft guides (WEDGE_LADDER).
+DIST_WEDGE_RATIO = [("Gap wedge", 0.86), ("Sand wedge", 0.70),
+                    ("Lob wedge", 0.57)]
+# The three amateur columns of the main chart, keyed by 7-iron carry.
+DIST_LEVELS = [(120, "Slower swing"), (140, "Average swing"),
+               (160, "Faster swing")]
+# Shot Scope amateur averages by handicap (via Golf Monthly, 2026): driver,
+# 7-iron carry and pitching wedge carry, yards.
+SHOTSCOPE = [("Scratch", 285, 178, 141), ("5", 261, 164, 126),
+             ("10", 259, 161, 127), ("15", 236, 154, 121),
+             ("20", 225, 146, 108), ("25", 204, 132, 90)]
+
+
+def dist_profile(seven):
+    """Estimated carry (and driver speed) for a player with this 7-iron carry.
+
+    Between the two tour 7-irons (143 and 176 yd) each club is interpolated
+    linearly between the LPGA and PGA Tour averages; outside that window the
+    nearer tour profile is scaled in proportion. Mirrored exactly by
+    static/js/fitting.js, which reads the same tables from the page.
+    """
+    l7, p7 = DIST_LPGA["7-iron"][1], DIST_PGA["7-iron"][1]
+    out = {}
+    for c in DIST_CLUBS:
+        (ls, lc), (ps, pc) = DIST_LPGA[c], DIST_PGA[c]
+        if seven <= l7:
+            k = seven / l7
+            out[c] = (ls * k, lc * k)
+        elif seven >= p7:
+            k = seven / p7
+            out[c] = (ps * k, pc * k)
+        else:
+            t = (seven - l7) / (p7 - l7)
+            out[c] = (ls + t * (ps - ls), lc + t * (pc - lc))
+    return out
+
+
+def fitting_article_ld(headline, desc, path, keywords, about):
+    return {
+        "@context": "https://schema.org", "@type": "TechArticle",
+        "headline": headline,
+        "description": desc,
+        "datePublished": FITTING_PUBLISHED, "dateModified": FITTING_REVIEWED,
+        "mainEntityOfPage": {"@type": "WebPage", "@id": SITE + path},
+        "author": {"@type": "Organization", "name": SITE_NAME, "url": SITE},
+        "publisher": {"@type": "Organization", "name": SITE_NAME, "url": SITE},
+        "about": {"@type": "Thing", "name": about},
+        "keywords": keywords,
+    }
+
+
+def fitting_sources(bullets):
+    lis = "".join(f"<li>{b}</li>" for b in bullets)
+    return f"""<div class="sources"><strong>How these figures were compiled:</strong>
+  <ul>{lis}</ul>
+  <p>Last reviewed {long_date(FITTING_REVIEWED)}. Spot an error? {email_link()}</p></div>"""
+
+
+def fitting_guide_card_items(exclude=None):
+    return "".join(
+        f'<a class="card" href="/{g["slug"]}/">'
+        f'<span class="card-title">{esc(g["card_title"])}</span>'
+        f'<span class="card-meta">{esc(g["card_meta"])}</span>'
+        f'<span class="card-spec">{esc(g["card_spec"])}</span></a>'
+        for g in FITTING_GUIDES if g["slug"] != exclude)
+
+
+def fitting_guide_cards(exclude=None):
+    return f'<div class="grid">{fitting_guide_card_items(exclude)}</div>'
+
+
+def _yd(v):
+    return f"{round(v)}"
+
+
+def distance_chart_page(brands, iron_models):
+    """/golf-club-distance-chart/ — carry by club, plus the gapping tool."""
+    slug = "golf-club-distance-chart"
+    path = f"/{slug}/"
+    title = fit_title("Golf Club Distance Chart", " + Gapping Calculator",
+                      f" | {SITE_NAME}")
+    desc = fit_desc(
+        "Golf club distance chart: carry yardage for every club from driver to "
+        "lob wedge, for slow, average and fast swings and both tours. ",
+        ["Free gapping calculator.",
+         "Gapping tool."])
+
+    nav, bc = crumbs([("Home", "/"), ("Golf Club Distance Chart", None)])
+
+    gi = iron_ladder(current_irons_of(iron_models, "game-improvement"))
+    wood_loft = {"Driver": "9°–12°", "3-wood": "15°", "5-wood": "18°",
+                 "Hybrid": "19°–22°"}
+
+    def loft_cell(c):
+        if c in wood_loft:
+            return wood_loft[c]
+        key = "PW" if c == "PW" else c.split("-")[0]
+        return f"{num(gi[key])}°" if key in gi else "—"
+
+    profiles = [(seven, label, dist_profile(seven)) for seven, label in DIST_LEVELS]
+    head_cells = "".join(
+        f'<th scope="col">{label}<br><small>~{_yd(p["Driver"][0])} mph driver</small></th>'
+        for _, label, p in profiles)
+    rows = []
+    for c in DIST_CLUBS:
+        cells = "".join(f"<td>{_yd(p[c][1])}</td>" for _, _, p in profiles)
+        rows.append(f'<tr><th scope="row">{c}</th><td>{loft_cell(c)}</td>{cells}'
+                    f"<td>{DIST_LPGA[c][1]}</td><td>{DIST_PGA[c][1]}</td></tr>")
+    for name, ratio in DIST_WEDGE_RATIO:
+        cells = "".join(f"<td>{_yd(p['PW'][1] * ratio)}</td>" for _, _, p in profiles)
+        band = {"Gap wedge": "50°–52°", "Sand wedge": "54°–56°",
+                "Lob wedge": "58°–60°"}[name]
+        rows.append(f'<tr><th scope="row">{name}</th><td>{band}</td>{cells}'
+                    "<td>—</td><td>—</td></tr>")
+
+    tour_rows = "".join(
+        f'<tr><th scope="row">{c}</th><td>{DIST_PGA[c][0]}</td><td>{DIST_PGA[c][1]}</td>'
+        f"<td>{DIST_LPGA[c][0]}</td><td>{DIST_LPGA[c][1]}</td></tr>"
+        for c in DIST_CLUBS)
+    ss_rows = "".join(
+        f'<tr><th scope="row">{h}</th><td>{d}</td><td>{s}</td><td>{p}</td></tr>'
+        for h, d, s, p in SHOTSCOPE)
+
+    avg = dist_profile(140)
+    data_json = json.dumps({
+        "clubs": DIST_CLUBS,
+        "pga": {c: DIST_PGA[c] for c in DIST_CLUBS},
+        "lpga": {c: DIST_LPGA[c] for c in DIST_CLUBS},
+        "wedges": DIST_WEDGE_RATIO,
+    }, separators=(",", ":"))
+
+    faq = [
+        ("How far should I hit each golf club?",
+         "It depends on swing speed far more than on the club. An average male "
+         "amateur who carries a 7-iron about 140 yards will typically carry a "
+         f"driver around {_yd(avg['Driver'][1])} yards, a 5-iron about "
+         f"{_yd(avg['5-iron'][1])} and a pitching wedge about "
+         f"{_yd(avg['PW'][1])}. Find your own 7-iron carry and read across the "
+         "chart, or enter it in the gapping calculator."),
+        ("How far does the average golfer hit a 7-iron?",
+         "Shot Scope's tracked-round data puts the average 7-iron carry at about "
+         "154 yards for a 15 handicap, 146 yards for a 20 handicap and 132 yards "
+         "for a 25 handicap. TrackMan's tour averages are 176 yards on the PGA "
+         "Tour and 143 yards on the LPGA Tour."),
+        ("How many yards should there be between golf clubs?",
+         "Roughly 10 to 15 yards between irons and wedges for most players. A gap "
+         "of 20 yards or more leaves a distance you cannot hit with a full swing; "
+         "a gap under 6 or 7 yards means two clubs are doing the same job and "
+         "one of them is wasting a slot in the 14-club limit."),
+        ("Why are my long irons all going the same distance?",
+         "Below roughly 85 mph of driver speed, a 4-, 5- and 6-iron do not launch "
+         "high enough to use their extra loft difference, so their carries bunch "
+         "together. The fix is usually to replace the longest irons with hybrids "
+         "or a 7-wood, which launch higher at the same loft."),
+        ("Is the distance chart carry or total distance?",
+         "Carry — how far the ball flies before it lands. Roll-out depends on "
+         "turf, slope and spin, so carry is the number to gap a bag with and the "
+         "one launch monitors and fitters use."),
+    ]
+    faq_html, faq_ld = faq_block(faq)
+
+    article_ld = fitting_article_ld(
+        "Golf Club Distance Chart and Gapping Calculator", desc, path,
+        "golf club distance chart, golf club distances, golf club yardage chart, "
+        "how far should I hit each club, golf club gapping",
+        "Golf club carry distances")
+
+    body = f"""{nav}
+<div class="wrap">
+  <div class="page-head">
+    <h1>Golf Club Distance Chart</h1>
+    <p class="lede">How far each club carries, from driver to lob wedge, for slower,
+    average and faster swings and for both tours &mdash; plus a calculator that builds
+    the chart around your own 7-iron and finds the gaps in your bag.</p>
+  </div>
+
+  <p><strong>An average male amateur carries a 7-iron about 140 yards, a driver about
+  {_yd(avg['Driver'][1])} yards and a pitching wedge about {_yd(avg['PW'][1])} yards,
+  with 10&ndash;15 yards between consecutive irons.</strong> Your numbers scale with
+  swing speed, so find the column whose 7-iron is closest to yours and read down it
+  &mdash; or type your 7-iron carry into the gapping calculator below.</p>
+
+  <dl class="facts">
+    <div><dt>Average amateur 7-iron</dt><dd>~140 yd carry</dd></div>
+    <div><dt>PGA Tour 7-iron</dt><dd>{DIST_PGA['7-iron'][1]} yd</dd></div>
+    <div><dt>LPGA Tour 7-iron</dt><dd>{DIST_LPGA['7-iron'][1]} yd</dd></div>
+    <div><dt>Ideal iron gap</dt><dd>10–15 yd</dd></div>
+    <div><dt>Club limit</dt><dd>14</dd></div>
+  </dl>
+
+  <h2>Golf club distance chart by swing speed</h2>
+  <div class="table-scroll data-table-zone"><table class="specs">
+    <caption>Average carry distance in yards by club. The three amateur columns are
+    estimated from the TrackMan tour averages (method below); the tour columns are the
+    published averages.</caption>
+    <thead><tr><th scope="col">Club</th><th scope="col">Typical loft</th>{head_cells}
+    <th scope="col">LPGA Tour</th><th scope="col">PGA Tour</th></tr></thead>
+    <tbody>{''.join(rows)}</tbody></table></div>
+  <p class="table-note">Iron lofts are the median of every current
+  <a href="/category/game-improvement/">game improvement set</a> in the archive; a
+  players or blade set is 3°&ndash;5° weaker per club and carries correspondingly
+  shorter. Wood and wedge lofts are the common stock options &mdash; see the
+  <a href="/driver-lofts/">driver</a>, <a href="/fairway-wood-lofts/">fairway wood</a>,
+  <a href="/hybrid-lofts/">hybrid</a> and <a href="/wedge-lofts/">wedge</a> loft
+  charts for every brand's figures.</p>
+
+  <h2 id="gapping-calculator">Gapping calculator</h2>
+  <p>Enter your 7-iron carry to fill the bag with estimates, then overwrite any club
+  with the yardage you actually hit and untick the clubs you don&rsquo;t carry. The
+  calculator flags gaps of 20 yards or more (a distance you cannot cover with a full
+  swing; 35 yards from the driver, where a bigger tee-shot gap is normal) and overlaps
+  under 7 yards (two clubs doing one job). The 4-iron starts unticked so the
+  estimate is a legal 14-club bag with a putter.</p>
+  <div class="tool" id="gap-tool" data-dist='{data_json}'>
+    <div class="tool-row">
+      <label for="gap-seven">Your 7-iron carry (yards)</label>
+      <input id="gap-seven" type="number" inputmode="numeric" min="60" max="230"
+             step="1" value="140">
+      <button type="button" class="btn" id="gap-fill">Fill estimates</button>
+    </div>
+    <div class="table-scroll"><table class="specs gap-table">
+      <caption class="visually-hidden">Your bag, sorted by carry distance</caption>
+      <thead><tr><th scope="col">Bag</th><th scope="col">Club</th>
+      <th scope="col">Carry</th><th scope="col">Gap</th>
+      <th scope="col">Verdict</th></tr></thead>
+      <tbody id="gap-body"><tr><td colspan="5">The calculator needs JavaScript;
+      the chart above holds the same estimates.</td></tr></tbody></table></div>
+    <p class="tool-summary" id="gap-summary" aria-live="polite"></p>
+  </div>
+
+  <h2>Tour averages by club</h2>
+  <div class="table-scroll data-table-zone"><table class="specs">
+    <caption>TrackMan PGA Tour and LPGA Tour averages, 2023 season: club speed (mph)
+    and carry (yards).</caption>
+    <thead><tr><th scope="col">Club</th><th scope="col">PGA speed</th>
+    <th scope="col">PGA carry</th><th scope="col">LPGA speed</th>
+    <th scope="col">LPGA carry</th></tr></thead>
+    <tbody>{tour_rows}</tbody></table></div>
+  <p class="table-note">The PGA Tour 3-iron averages 218 yards at 100 mph; the LPGA
+  table has no 3-iron, which is why the chart starts its irons at the 4. Note how the
+  LPGA hybrid and 4-iron land within three yards of each other &mdash; the same long-club
+  compression most amateurs see.</p>
+
+  <h2>Amateur distances by handicap</h2>
+  <div class="table-scroll data-table-zone"><table class="specs">
+    <caption>Average amateur distances by handicap from Shot Scope tracked-round data
+    (2026), in yards.</caption>
+    <thead><tr><th scope="col">Handicap</th><th scope="col">Driver</th>
+    <th scope="col">7-iron carry</th><th scope="col">PW carry</th></tr></thead>
+    <tbody>{ss_rows}</tbody></table></div>
+  <p class="table-note">Measured on the course rather than on a range, so these include
+  mis-hits &mdash; which is exactly why they run shorter than most golfers expect. Shot
+  Scope&rsquo;s driver figure is driving distance off the tee; the iron and wedge figures
+  are carry.</p>
+
+  <h2>How to gap your bag</h2>
+  <p>Start from the top and the bottom, not the middle. Your driver and your shortest
+  full wedge fix the ends; the rule-of-14 then decides how evenly you can fill the
+  distance between them. Three checks catch most problems:</p>
+  <ul>
+    <li><strong>Long-club bunching.</strong> If your 4- and 5-iron carry within 7 yards
+    of each other, the longer one is wasted &mdash; swap it for a hybrid (see the
+    <a href="/guides/hybrid-to-iron-conversion/">hybrid to iron conversion chart</a>) or
+    drop it and add a wedge.</li>
+    <li><strong>The wedge hole.</strong> Strong-lofted sets ship with a 43°&ndash;45°
+    pitching wedge, which can leave 25 yards between the PW and a 56° sand wedge. A gap
+    wedge fills it; the <a href="/wedge-lofts/">wedge loft chart</a> shows the 4°&ndash;6°
+    spacing that keeps every wedge 10&ndash;15 yards apart.</li>
+    <li><strong>Lofts, not numbers.</strong> Two 7-irons can differ by 6° of loft and
+    15 yards of carry. Check your set&rsquo;s actual lofts on its spec page before you
+    blame your swing &mdash; the <a href="/guides/strong-vs-traditional-lofts/">strong vs
+    traditional lofts guide</a> explains why.</li>
+  </ul>
+
+  <h2>Related guides</h2>
+  {fitting_guide_cards(exclude=slug)}
+  {knowledge_guide_cards(only=("strong-vs-traditional-lofts", "hybrid-to-iron-conversion"))}
+
+  {faq_html}
+
+  {guide_shop_block("Shop rangefinders", "golf rangefinder",
+                     "Know your real yardages: search golf rangefinders and launch monitors on eBay:")}
+
+  {fitting_sources([
+      "Tour columns: TrackMan PGA Tour and LPGA Tour averages for the 2023 season "
+      "(published May 2024), as reproduced by Golf Monthly.",
+      "Amateur columns are estimates, not measurements: each club is interpolated "
+      "between the LPGA and PGA Tour averages according to the 7-iron carry, and "
+      "scaled in proportion outside the two tour 7-irons. Wedges below the PW use "
+      "the share of PW carry implied by the average-amateur bands on the wedge loft "
+      "guides. The calculator uses the same method.",
+      "Handicap table: Shot Scope amateur averages (2026), as reported by Golf "
+      "Monthly.",
+      "Iron lofts are computed from the LoftChart spec archive at build time."])}
+</div>
+<script src="/js/fitting.js?v=1" defer></script>
+{guide_sticky_bar("Shop rangefinders", "golf rangefinder")}
+"""
+    page(path, title, desc, body, brands,
+         [bc, article_ld, faq_ld], og_type="article")
+
+
+# Golf Pride's sizing chart (also MyGolfSpy's): wrist crease to the tip of
+# the middle finger, inches, against glove size and grip size.
+GRIP_SIZES = [
+    ("Junior", None, 5.0, "Women's XS, junior"),
+    ("Undersize", 5.0, 6.5, "Men's S, cadet S, women's S or M"),
+    ("Standard", 6.6, 7.5, "Men's M or M/L, cadet M or M/L, women's M/L or L"),
+    ("Midsize", 7.6, 9.0, "Men's L or XL, cadet L or XL"),
+    ("Jumbo", 9.0, None, "Men's XL to XXXL, cadet XXL"),
+]
+
+
+def grip_size_page(brands):
+    slug = "golf-grip-size-chart"
+    path = f"/{slug}/"
+    title = fit_title("Golf Grip Size Chart", " + Hand Size Calculator",
+                      f" | {SITE_NAME}")
+    desc = fit_desc(
+        "Golf grip size chart: measure wrist crease to middle fingertip and match "
+        "it to junior, undersize, standard, midsize or jumbo grips. ",
+        ["Calculator + glove sizes.",
+         "With calculator."])
+    nav, bc = crumbs([("Home", "/"), ("Golf Grip Size Chart", None)])
+
+    def rng(lo, hi):
+        if lo is None:
+            return f"Under {num(hi)}″"
+        if hi is None:
+            return f"Over {num(lo)}″"
+        return f"{num(lo)}″–{num(hi)}″"
+
+    def rng_cm(lo, hi):
+        f = lambda v: f"{v * 2.54:.1f}"
+        if lo is None:
+            return f"Under {f(hi)} cm"
+        if hi is None:
+            return f"Over {f(lo)} cm"
+        return f"{f(lo)}–{f(hi)} cm"
+
+    rows = "".join(
+        f'<tr><th scope="row">{name}</th><td>{rng(lo, hi)}</td><td>{rng_cm(lo, hi)}</td>'
+        f"<td>{esc(glove)}</td></tr>" for name, lo, hi, glove in GRIP_SIZES)
+
+    faq = [
+        ("How do I know what size golf grip I need?",
+         "Measure from the crease of your wrist to the tip of your middle finger. "
+         "Under 5 inches is a junior grip, 5 to 6.5 inches undersize, 6.6 to 7.5 "
+         "inches standard, 7.6 to 9 inches midsize and over 9 inches jumbo. Glove "
+         "size is a quick cross-check: a men's medium or medium/large usually "
+         "means standard, a large or extra large midsize."),
+        ("What happens if my golf grips are too small?",
+         "Grips that are too thin let the hands become overactive through impact, "
+         "which tends to close the face and send the ball left for a right-handed "
+         "golfer. Players with thin grips also often squeeze harder, which adds "
+         "tension to the swing."),
+        ("What happens if my golf grips are too big?",
+         "Oversized grips quieten the hands and can make it harder to release the "
+         "club, so shots tend to leak right for a right-handed golfer. Many golfers "
+         "with arthritis still prefer them because a thicker grip needs less "
+         "squeeze."),
+        ("Is a midsize grip the same as adding tape?",
+         "Close, but not identical. Extra wraps of build-up tape under a standard "
+         "grip make it thicker by a small amount per wrap, which is the usual fix "
+         "for golfers between two sizes. A Plus4 style grip is the equivalent of "
+         "four extra wraps under the lower hand only."),
+        ("Should all my clubs have the same grip size?",
+         "Your full-swing clubs should, so every club feels the same in your "
+         "hands. Putter grips are a separate choice: many golfers use a much "
+         "thicker putter grip to take the small muscles of the hands out of the "
+         "stroke."),
+    ]
+    faq_html, faq_ld = faq_block(faq)
+    article_ld = fitting_article_ld(
+        "Golf Grip Size Chart", desc, path,
+        "golf grip size chart, golf grip size, what size golf grip do I need, "
+        "midsize vs standard grip, golf grip hand measurement",
+        "Golf grip sizing")
+    grip_json = json.dumps([[n, lo, hi] for n, lo, hi, _ in GRIP_SIZES],
+                           separators=(",", ":"))
+
+    body = f"""{nav}
+<div class="wrap">
+  <div class="page-head">
+    <h1>Golf Grip Size Chart</h1>
+    <p class="lede">One measurement &mdash; wrist crease to the tip of your middle finger
+    &mdash; tells you whether you need a junior, undersize, standard, midsize or jumbo
+    grip.</p>
+  </div>
+
+  <p><strong>Most men measure 6.6&Prime;&ndash;7.5&Prime; and need a standard grip;
+  7.6&Prime;&ndash;9&Prime; is midsize and over 9&Prime; is jumbo.</strong> Measure
+  your glove hand (the left for a right-handed golfer), from the main crease where the
+  wrist meets the palm to the tip of your longest finger, then read the size off the
+  chart or type it into the calculator.</p>
+
+  <h2>Grip size chart</h2>
+  <div class="table-scroll data-table-zone"><table class="specs">
+    <caption>Golf grip size by hand length (wrist crease to middle fingertip) and glove
+    size.</caption>
+    <thead><tr><th scope="col">Grip size</th><th scope="col">Hand length (in)</th>
+    <th scope="col">Hand length (cm)</th><th scope="col">Typical glove size</th></tr></thead>
+    <tbody>{rows}</tbody></table></div>
+  <p class="table-note">Between two sizes? Take the smaller one and add two to four
+  wraps of build-up tape under it, rather than jumping a full size.</p>
+
+  <h2 id="grip-calculator">Grip size calculator</h2>
+  <div class="tool" id="grip-tool" data-grips='{grip_json}'>
+    <div class="tool-row">
+      <label for="grip-len">Hand length</label>
+      <input id="grip-len" type="number" inputmode="decimal" min="3" max="30"
+             step="0.1" value="7.0">
+      <select id="grip-unit" aria-label="Unit">
+        <option value="in">inches</option><option value="cm">cm</option>
+      </select>
+    </div>
+    <p class="tool-result" id="grip-result" aria-live="polite">A 7.0″ hand fits a
+    <strong>standard</strong> grip.</p>
+  </div>
+
+  <h2>How to measure your hand for golf grips</h2>
+  <ol>
+    <li>Hold your glove hand flat, palm up.</li>
+    <li>Find the crease where the wrist meets the palm &mdash; the top of the wrist,
+    not the bone below it.</li>
+    <li>Measure in a straight line to the tip of your middle finger.</li>
+    <li>Check the length of your longest finger on its own too: a finger longer than
+    about 3.25&Prime; with a standard-size hand is a common reason fitters add a wrap
+    of tape.</li>
+  </ol>
+
+  <h2>Signs your grips are the wrong size</h2>
+  <ul>
+    <li><strong>Too small:</strong> the fingertips of your top hand dig into the
+    palm, you grip tighter than you mean to, and misses go left (for a right-handed
+    golfer).</li>
+    <li><strong>Too big:</strong> the fingertips of your top hand don&rsquo;t reach
+    the palm, the club feels hard to release, and misses leak right.</li>
+    <li><strong>Worn out:</strong> a shiny, hard or cracked grip forces a tighter hold
+    whatever its size. Most golfers who play weekly need new grips every year.</li>
+  </ul>
+
+  <h2>Related guides</h2>
+  {fitting_guide_cards(exclude=slug)}
+
+  {faq_html}
+
+  {guide_shop_block("Shop golf grips", "golf grips",
+                     "Search for standard, midsize and jumbo golf grips on eBay:")}
+
+  {fitting_sources([
+      "Hand-size and glove-size bands: the Golf Pride grip size guide, matched by "
+      "MyGolfSpy&rsquo;s grip size chart. Centimetre figures are converted from "
+      "the inch bands.",
+      "Plus4 equivalence (four extra wraps under the lower hand): MyGolfSpy."])}
+</div>
+<script src="/js/fitting.js?v=1" defer></script>
+{guide_sticky_bar("Shop golf grips", "golf grips")}
+"""
+    page(path, title, desc, body, brands,
+         [bc, article_ld, faq_ld], og_type="article")
+
+
+# True Spec Golf's flex bands as published by GOLF.com (and MyGolfSpy):
+# driver club-head speed in mph. The carry column converts the speed bands
+# with the 2.4 yards-of-carry-per-mph that the TrackMan tour driver averages
+# work out at (282/115 PGA, 223/96 LPGA = 2.3-2.45).
+FLEX_BANDS = [
+    ("L", "Ladies", None, 72),
+    ("A", "Senior", 72, 83),
+    ("R", "Regular", 84, 96),
+    ("S", "Stiff", 97, 104),
+    ("X", "Extra stiff", 105, None),
+]
+FLEX_CARRY_PER_MPH = 2.4
+
+
+def shaft_flex_page(brands):
+    slug = "shaft-flex-chart"
+    path = f"/{slug}/"
+    title = fit_title("Golf Shaft Flex Chart by Swing Speed",
+                      f" | {SITE_NAME}")
+    desc = fit_desc(
+        "Golf shaft flex chart: L, senior, regular, stiff or extra stiff by "
+        "driver swing speed and carry distance. ",
+        ["Free flex calculator, plus how weight and kick point change the choice.",
+         "Flex calculator plus weight and kick point notes.",
+         "With flex calculator."])
+    nav, bc = crumbs([("Home", "/"), ("Golf Shaft Flex Chart", None)])
+
+    def speed(lo, hi):
+        if lo is None:
+            return f"Under {hi} mph"
+        if hi is None:
+            return f"{lo}+ mph"
+        return f"{lo}–{hi} mph"
+
+    def carry(lo, hi):
+        k = FLEX_CARRY_PER_MPH
+        r5 = lambda v: int(round(v * k / 5) * 5)
+        if lo is None:
+            return f"Under {r5(hi)} yd"
+        if hi is None:
+            return f"{r5(lo)}+ yd"
+        return f"{r5(lo)}–{r5(hi + 1)} yd"
+
+    rows = "".join(
+        f'<tr><th scope="row">{esc(name)}</th><td>{code}</td><td>{speed(lo, hi)}</td>'
+        f"<td>{carry(lo, hi)}</td></tr>" for code, name, lo, hi in FLEX_BANDS)
+
+    faq = [
+        ("What shaft flex do I need for my swing speed?",
+         "Under 72 mph of driver speed suits a ladies flex, 72 to 83 mph a senior "
+         "(A) flex, 84 to 96 mph regular, 97 to 104 mph stiff and 105 mph or "
+         "faster extra stiff. If you don't know your speed, divide your driver "
+         "carry in yards by about 2.4."),
+        ("What happens if my shaft is too stiff?",
+         "A shaft that is too stiff for your speed tends to launch lower, spin "
+         "less and feel harsh, and many players miss to the right (for a "
+         "right-handed golfer) because the face is slightly open at impact. Slower "
+         "swingers usually lose carry distance."),
+        ("What happens if my shaft is too flexible?",
+         "Too soft a shaft tends to launch higher with more spin, and the face "
+         "can arrive closed, so the typical miss is a hook or a ballooning shot. "
+         "Dispersion widens because the tip is hard to time."),
+        ("Is regular or stiff flex better?",
+         "Neither is better in itself: the right one is the one that matches your "
+         "speed and tempo. Around 95 to 100 mph both can work, and an aggressive "
+         "transition usually points to the stiffer option."),
+        ("Do flex ratings mean the same thing across brands?",
+         "No. There is no industry standard, so one maker's stiff can play like "
+         "another's regular. Weight, torque and kick point also change how a shaft "
+         "feels, which is why a fitting on a launch monitor beats any chart."),
+    ]
+    faq_html, faq_ld = faq_block(faq)
+    article_ld = fitting_article_ld(
+        "Golf Shaft Flex Chart by Swing Speed", desc, path,
+        "shaft flex chart, golf shaft flex chart, regular vs stiff shaft, "
+        "shaft flex by swing speed, senior flex",
+        "Golf shaft flex")
+    flex_json = json.dumps([[c, n, lo, hi] for c, n, lo, hi in FLEX_BANDS],
+                           separators=(",", ":"))
+
+    body = f"""{nav}
+<div class="wrap">
+  <div class="page-head">
+    <h1>Golf Shaft Flex Chart</h1>
+    <p class="lede">Which flex &mdash; ladies, senior, regular, stiff or extra stiff
+    &mdash; fits your swing, from your driver speed or simply from how far you carry
+    the ball.</p>
+  </div>
+
+  <p><strong>Driver speed of 84&ndash;96 mph suits a regular flex, 97&ndash;104 mph a
+  stiff flex and 105 mph or more an extra stiff.</strong> Below 84 mph a senior (A)
+  flex launches the ball higher and usually carries it further. No launch monitor?
+  Your driver carry in yards divided by about 2.4 gets you close.</p>
+
+  <h2>Shaft flex chart</h2>
+  <div class="table-scroll data-table-zone"><table class="specs">
+    <caption>Golf shaft flex by driver club-head speed, with the approximate driver
+    carry each speed band produces.</caption>
+    <thead><tr><th scope="col">Flex</th><th scope="col">Code</th>
+    <th scope="col">Driver swing speed</th><th scope="col">Approx. driver carry</th>
+    </tr></thead>
+    <tbody>{rows}</tbody></table></div>
+  <p class="table-note">The carry column converts speed at about
+  {FLEX_CARRY_PER_MPH} yards per mph, the ratio the TrackMan tour driver averages work
+  out at; mis-hits and a low launch both pull real carry below it. Senior flex is
+  sold as A or M depending on the brand. To gauge your speed
+  from your irons, the <a href="/golf-club-distance-chart/">golf club distance
+  chart</a> shows the driver speed that goes with each 7-iron carry.</p>
+
+  <h2 id="flex-calculator">Shaft flex calculator</h2>
+  <div class="tool" id="flex-tool" data-flex='{flex_json}' data-k="{FLEX_CARRY_PER_MPH}">
+    <div class="tool-row">
+      <label for="flex-val">Your driver</label>
+      <input id="flex-val" type="number" inputmode="numeric" min="40" max="160"
+             step="1" value="90">
+      <select id="flex-mode" aria-label="Measurement">
+        <option value="mph">swing speed (mph)</option>
+        <option value="yd">carry (yards)</option>
+      </select>
+    </div>
+    <p class="tool-result" id="flex-result" aria-live="polite">90 mph points to a
+    <strong>regular (R)</strong> flex.</p>
+  </div>
+
+  <h2>Beyond flex: weight, kick point and torque</h2>
+  <ul>
+    <li><strong>Weight</strong> matters as much as flex. Most driver shafts are
+    55&ndash;65 g; steel iron shafts 95&ndash;120 g and graphite iron shafts
+    65&ndash;85 g. Lighter shafts help slower swingers find speed; heavier ones help
+    fast, aggressive swingers find control.</li>
+    <li><strong>Kick point</strong> (bend point) shifts launch: a low kick point
+    launches higher, a high kick point lower. It is a launch-angle tweak, not a
+    substitute for the right flex.</li>
+    <li><strong>Tempo</strong> can move you up a flex. A quick, forceful transition
+    loads the shaft harder than the same speed with a smooth tempo, which is why
+    two 95 mph players can end up in different flexes.</li>
+  </ul>
+  <p>Flex is only half the fitting: the head&rsquo;s loft does the rest. Match the
+  two with the <a href="/guides/driver-loft-by-swing-speed/">driver loft by swing
+  speed guide</a>, and check stock shaft and loft options on the
+  <a href="/driver-lofts/">driver loft chart</a>.</p>
+
+  <h2>Related guides</h2>
+  {fitting_guide_cards(exclude=slug)}
+
+  {faq_html}
+
+  {guide_shop_block("Shop golf shafts", "golf driver shaft",
+                     "Search for driver and iron shafts in every flex on eBay:")}
+
+  {fitting_sources([
+      "Flex bands by driver speed: True Spec Golf&rsquo;s chart as published by "
+      "GOLF.com, matched by MyGolfSpy&rsquo;s driver flex chart. Flex labels "
+      "are not standardised across manufacturers.",
+      "Carry conversion: about 2.4 yards of carry per mph of driver speed, from the "
+      "TrackMan 2023 tour averages (PGA Tour 282 yd at 115 mph, LPGA Tour 223 yd at "
+      "96 mph).",
+      "Shaft weight ranges: MyGolfSpy."])}
+</div>
+<script src="/js/fitting.js?v=1" defer></script>
+{guide_sticky_bar("Shop golf shafts", "golf driver shaft")}
+"""
+    page(path, title, desc, body, brands,
+         [bc, article_ld, faq_ld], og_type="article")
+
+
+def fitting_pages(brands, iron_models):
+    distance_chart_page(brands, iron_models)
+    grip_size_page(brands)
+    shaft_flex_page(brands)
+
+
+# --------------------------------------------------------------------------
 # club-type hub pages — /iron-lofts/, /fairway-wood-lofts/, /hybrid-lofts/
 #
 # The wedge and driver hubs (wedge_index, driver_index) predate these; the
@@ -8258,6 +8951,7 @@ def main():
     wedge_pages(iron_models, brands, wedge_models)
     driver_pages(brands, driver_models)
     knowledge_pages(brands, models, iron_models, hybrid_models)
+    fitting_pages(brands, iron_models)
     iron_index(brands, iron_models, by_cat)
     fairway_index(brands, fairway_models)
     hybrid_index(brands, hybrid_models)
@@ -8300,6 +8994,7 @@ def main():
     # the newest model file feeding the tables.
     urls += [(f"/guides/{g['slug']}/", "0.8", max(KNOWLEDGE_REVIEWED, site_mod))
              for g in KNOWLEDGE_GUIDES]
+    urls += [(f"/{g['slug']}/", "0.9", FITTING_REVIEWED) for g in FITTING_GUIDES]
     urls += [(m["url"], "0.9", m["modified"]) for m in models]
     urls += [(f"/{b['slug']}/", "0.8", newest(by_brand[b["slug"]]))
              for b in brands if by_brand.get(b["slug"])]
