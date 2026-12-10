@@ -3082,6 +3082,25 @@ POPULAR_COMPARES = [
 ]
 
 
+# Comparisons outside the Google-indexable set that still earned Bing
+# impressions (Bing Webmaster Tools, Jun-Dec 2026). They keep the
+# googlebot-only noindex so Bing can go on ranking them. Every other
+# non-indexable pair is noindexed for all engines: across six months only 20
+# of ~1,570 compare pages showed up in Bing at all, so the rest were index
+# weight with no visits. They stay live (no 404s) as internal navigation.
+BING_KEEP_COMPARES = {
+    "titleist-t250-vs-t350-2025",
+    "ping-g20-vs-g25",
+    "titleist-681-forged-vs-680",
+    "wilson-staff-model-cb-2026-vs-staff-model-xb-2026",
+    "pxg-0311-p-gen4-vs-0311-p-gen6",
+    "miura-cb-301-vs-tc-201",
+    "taylormade-m2-vs-m4",
+    "ping-s57-vs-s56",
+    "ping-i525-vs-g430",
+}
+
+
 def on_popular_line(m):
     pat = POPULAR_LINES.get(m["brand_slug"])
     return bool(pat and re.match(pat, m["model"], re.I))
@@ -3768,6 +3787,7 @@ def wedge_compare_page(a, b, brands, indexed=False, generation=False):
 {compare_sticky_bar(a, b)}
 """
     page(url, title, desc, body, brands, [bc] + ([faq_ld] if faq_ld else []),
+         noindex=not indexed and slug not in BING_KEEP_COMPARES,
          googlebot_noindex=not indexed)
     return slug
 
@@ -4021,6 +4041,7 @@ def driver_compare_page(a, b, brands, indexed=False, generation=False):
 {compare_sticky_bar(a, b)}
 """
     page(url, title, desc, body, brands, [bc] + ([faq_ld] if faq_ld else []),
+         noindex=not indexed and slug not in BING_KEEP_COMPARES,
          googlebot_noindex=not indexed)
     return slug
 
@@ -4193,6 +4214,7 @@ def compare_page(a, b, brands, indexed=False, generation=False):
 {compare_sticky_bar(a, b)}
 """
     page(url, title, desc, body, brands, [bc] + ([faq_ld] if faq_ld else []),
+         noindex=not indexed and slug not in BING_KEEP_COMPARES,
          googlebot_noindex=not indexed)
     return slug
 
