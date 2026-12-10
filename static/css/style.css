@@ -1061,3 +1061,73 @@ main { flex: 1 0 auto; }
   .table-scroll { overflow: visible; box-shadow: none; }
 }
 
+
+/* ---------- fitting calculators (distance / grip / flex pages) ---------- */
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.tool {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  margin: 1rem 0 1.5rem;
+}
+.tool-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem;
+  margin-bottom: .6rem;
+}
+.tool-row label { font-weight: 600; }
+.tool input[type="number"], .tool select {
+  font: inherit;
+  padding: .45rem .6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--text);
+}
+.tool input[type="number"] { width: 6.5rem; }
+.tool input:focus-visible, .tool select:focus-visible, .tool .btn:focus-visible {
+  outline: 3px solid var(--green-light);
+  outline-offset: 1px;
+}
+.tool .btn {
+  font: inherit;
+  font-weight: 600;
+  padding: .45rem .9rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--green);
+  color: #fff;
+  cursor: pointer;
+}
+.tool .btn:hover { background: var(--green-light); }
+.tool-result { font-size: 1.05rem; margin: .4rem 0 0; }
+.tool-summary { margin: .6rem 0 0; color: var(--text-muted); }
+.gap-table input[type="number"] { width: 5rem; }
+.gap-table tr.off td { opacity: .45; }
+.verdict { font-weight: 600; white-space: nowrap; }
+.verdict-ok { color: var(--green-light); }
+.verdict-gap { color: #B23A1E; }
+.verdict-overlap { color: var(--gold-dark); }
+.gap-table th[scope="row"] { text-align: left; }
+.gap-table td:first-child, .gap-table th:first-child { width: 3.5rem; text-align: center; }
+.gap-table .gap { white-space: nowrap; }
+@media (max-width: 560px) {
+  .gap-table .gap-to { display: none; }
+  .gap-table td, .gap-table th { padding-left: .4rem; padding-right: .4rem; }
+}
+table.specs.gap-table { min-width: 0; }
+.gap-table thead th:not(:first-child) { width: auto; }
+.gap-table input[type="number"] { width: 4.2rem; }
+.gap-table td.verdict { white-space: normal; min-width: 5rem; }
+@media (max-width: 560px) { .tool { padding: .8rem .6rem; } }

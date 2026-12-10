@@ -76,6 +76,7 @@ python3 -m http.server 8231 -d docs
 | `/years/`, `/years/<year>/` | release-year hubs |
 | `/category/`, `/category/<cat>/` | iron-category hubs with a 7-iron comparison table |
 | `/wedge-lofts/`, `/wedge-lofts/<wedge>/` | wedge loft guides — one per wedge, tables computed from the archive |
+| `/golf-club-distance-chart/`, `/golf-grip-size-chart/`, `/shaft-flex-chart/` | fitting charts with calculators (`static/js/fitting.js`) |
 | `/about/`, `/privacy/`, `/404.html` | static pages |
 | `/sitemap.xml`, `/robots.txt`, `/search-index.json`, `/site.webmanifest` | feeds |
 
@@ -116,3 +117,17 @@ Structured data: `BreadcrumbList` everywhere, `Article` + `FAQPage` on model pag
 LoftChart is an independent reference project, not affiliated with, endorsed by or
 sponsored by any golf club manufacturer. Brand and model names are the trademarks of
 their respective owners and are used for identification only.
+
+## IndexNow (Bing)
+
+Almost all of loftchart's search traffic comes from Bing and the engines that
+use its index (DuckDuckGo, Yahoo). After a change is live, ping IndexNow so
+Bing recrawls it within hours:
+
+```bash
+python3 indexnow.py /golf-club-distance-chart/      # specific paths
+python3 indexnow.py --since 2026-12-10              # sitemap URLs changed since a date
+python3 indexnow.py                                 # the whole sitemap
+```
+
+The key file is `static/<key>.txt` and is copied to the site root on every build.
