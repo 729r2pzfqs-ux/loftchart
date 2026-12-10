@@ -1,0 +1,386 @@
+# Hand-written verdicts for the most-searched comparisons (POPULAR_COMPARES in
+# generate.py). Each take is shown on its compare page as "Our take", above the
+# generated verdict. Keep every factual claim consistent with the two models'
+# data files (lofts, offsets, construction, dates); opinion is fine, invented
+# numbers are not. Keys must be live compare slugs or the build fails.
+# Reviewed December 2026.
+
+titleist-t100-2025-vs-t150-2025:
+  take: >
+    The 2025 T100 moved a degree stronger, so these two now sit only one degree
+    apart where the 2023 pair was two. Both are forged dual-cavity heads with
+    split tungsten and identical lies and lengths, so the choice is mostly head
+    size and feel: the T150 is slightly larger and its muscle channel runs down
+    to the 7-iron, which helps on thin strikes. If you play T100 now and want a
+    little more help without a bigger look, the T150 is the step; if you strike
+    it well and value the smallest head, stay with the T100.
+
+titleist-t100-2023-vs-t150:
+  take: >
+    Same forged chassis family, same lies and lengths, two degrees apart: the
+    2023 T100 has a 34-degree 7-iron and the T150 a 32. Offset is the same at
+    the 7-iron, so at address they look very alike. The T150 is the one to
+    pick if you want about a club's worth of extra carry from a players shape;
+    the T100 suits a golfer who already has plenty of speed and wants a
+    steeper landing into greens. They also combine well, T150 long irons into
+    T100 scoring clubs.
+
+titleist-t150-2025-vs-t250:
+  take: >
+    This is the jump from a forged players cavity to a hollow-body players
+    distance iron. The T250 is 1.5 degrees stronger at the 7-iron (30.5 against
+    32) and adds a forged L-Face over a high-strength steel body, so it launches
+    higher with more ball speed on mishits. A mid-handicap who likes a compact
+    look should start with the T250; a low handicap who wants consistent
+    distance control over maximum yardage is better served by the T150.
+
+titleist-t100-2023-vs-t100-2025:
+  take: >
+    The 2025 T100 is the first in the line to change its loft ladder, one
+    degree stronger at every club (33 against 34 at the 7-iron). The rest is
+    refinement: a long-iron muscle channel, a variable-thickness face and
+    sharper grooves in the scoring irons. If you already game the 2023 model
+    there is no reason to switch for the numbers alone; on the used market the
+    2023 set is the better value and plays a few yards shorter.
+
+titleist-t200-2023-vs-t350:
+  take: >
+    Both are hollow-body irons with Max Impact support, but they are built for
+    different golfers. The T350 is the game-improvement head, 1.5 degrees
+    stronger (29 against 30.5) with about 60 percent more offset at the 7-iron,
+    which helps a golfer who fights a slice or lacks speed. The T200 is
+    slimmer and sits closer to the T150 in shape. Pick the T350 for help, the
+    T200 if you want distance without the chunky look.
+
+titleist-620-cb-vs-620-mb:
+  take: >
+    Identical lofts, a 35-degree 7-iron and 47-degree pitching wedge, so this
+    is purely a forgiveness and feel decision. The CB adds a cavity and
+    co-forged tungsten in the 3 and 4 irons, which keeps long irons playable
+    on slight mishits; the MB is a one-piece muscle back with the least offset
+    Titleist makes. Most good players are better off with the CB, or a CB long
+    iron into MB scoring clubs combo.
+
+titleist-620-cb-vs-t100:
+  take: >
+    Both are forged tour irons from the same 2019 range, but the T100 is a
+    degree stronger (34 against 35 at the 7-iron) and uses co-forged tungsten
+    through the long and mid irons, not just the 3 and 4. That makes the
+    T100 the slightly more forgiving and slightly longer set, while the 620 CB
+    is the more traditional compact cavity. Choose on the look you prefer at
+    address; the playing difference is small.
+
+taylormade-p770-2024-vs-p790-2025:
+  take: >
+    Both are forged hollow bodies with SpeedFoam Air, but the P790 is the
+    distance iron: 3 degrees stronger at the 7-iron (30 against 33), with a
+    larger head and a new 4340M face. The P770 is the compact version for
+    better players who still want hollow-body help. If you need more carry and
+    launch, the P790's stronger lofts and bigger sweet spot will help more than
+    the P770's shape; if you already have the distance, the P770 gives better
+    trajectory control.
+
+taylormade-p770-2023-vs-p790-2023:
+  take: >
+    The classic TaylorMade choice: same forged hollow-body concept, two and a
+    half degrees apart at the 7-iron (33 against 30.5). The P790 has a little
+    more offset (0.106 against 0.094 inches at the 7-iron) and a larger head,
+    so it launches higher and forgives more. Better players often combo P790
+    long irons with P770 or P7MC scoring clubs.
+
+taylormade-p790-2023-vs-p790-2025:
+  take: >
+    The 2025 P790 is the first to break the family's 30.5-degree 7-iron,
+    going to 30, and drops the 3-iron from the published range. The bigger
+    change is the new 4340M face, which TaylorMade says enlarges the sweet
+    spot. If you own the 2023 set, the gain is real but modest; the 2023 model
+    is the value buy used and plays within a couple of yards of the new one.
+
+taylormade-p7mb-2023-vs-p7mc-2023:
+  take: >
+    Same loft chart (34-degree 7-iron, 47-degree pitching wedge), so the
+    difference is all head design. The P7MB is the muscleback with the least
+    offset in the P-Series (0.063 against 0.083 inches at the 7-iron); the P7MC
+    is the forged cavity with a touch more stability. Unless you strike the
+    centre consistently, the P7MC is the more sensible bag choice.
+
+taylormade-p770-2024-vs-p7cb:
+  take: >
+    Both have a 33-degree 7-iron, so distance on good strikes is similar. The
+    difference is construction: the P770 is a hollow body with SpeedFoam Air
+    and progressive CG, which keeps ball speed up on mishits; the P7CB is a
+    forged cavity back with tungsten that keeps CG constant through the set,
+    for more consistent flight and feel. Pick the P770 for help, the P7CB for
+    feedback and control. They combo well, P770 long irons into P7CB.
+
+taylormade-stealth-vs-qi:
+  take: >
+    The Qi kept the Stealth's lofts and lengths exactly (28-degree 7-iron,
+    43-degree pitching wedge), so yardages carry straight over. What changed is
+    the face and CG placement, which TaylorMade says gives about 14 percent
+    more effective hitting area. For a mid to high handicap, a used Stealth set
+    is the value pick; the Qi is the upgrade only if the price gap is small.
+
+ping-g430-vs-g440:
+  take: >
+    The 7-iron stays at 29 degrees, but the G440 lengthens the 4 to 6 irons by
+    an eighth of an inch for launch and weakens the bottom of the set: the
+    pitching wedge goes from 41 to 42 degrees and the utility wedge from 45.5
+    to 47. That makes G440 gapping into a normal wedge set easier. G430 owners
+    should only switch if the long irons are the problem; otherwise a used
+    G430 set is the better value.
+
+ping-g425-vs-g430:
+  take: >
+    The G430 is a full degree stronger at the 7-iron (29 against 30) and
+    rebuilt the bottom of the bag with 45 and 50-degree wedges in place of one
+    utility wedge. Offset is unchanged. Expect about 3 to 4 extra yards per
+    club with the G430, and plan your wedge gapping around its 41-degree
+    pitching wedge. The G425 is the value buy for higher handicaps who don't
+    need more distance.
+
+ping-i230-vs-g430:
+  take: >
+    This is a big step: the G430 is four degrees stronger at the 7-iron (29
+    against 33) with twice the offset (0.18 against 0.09 inches). The i230 is
+    a compact players iron for roughly single-digit handicaps; the G430 is a
+    game-improvement iron that will go noticeably further and higher for most
+    mid handicaps. If you are between them, Ping's i530 or a G430 long-iron
+    combo is worth a look.
+
+ping-i230-vs-i240:
+  take: >
+    The i240 carries the i230's loft, lie, length and offset chart over club
+    for club, so yardages do not change. The differences are a published
+    3-iron, AWT 3.0 as the stock shaft and a degree less bounce in the 8 and 9
+    irons. If you already play the i230, there is no spec reason to upgrade;
+    a used i230 set is the smart buy.
+
+ping-i525-vs-i530:
+  take: >
+    The i530 is 1.5 degrees stronger at the 7-iron (29 against 30.5), has a
+    shorter blade, more offset (0.12 against 0.08 inches) and more bounce than
+    a typical players iron. In practice it launches higher and is easier
+    through the turf for steeper swings. The i525 looks cleaner to a better player. Both are
+    hollow bodies with forged maraging faces, so feel is similar.
+
+ping-blueprint-s-vs-blueprint-t:
+  take: >
+    Both have a 33-degree 7-iron, but the Blueprint T muscleback runs a
+    quarter inch shorter in the 3 to 9 irons and has less offset (0.06 against
+    0.08 inches), for a lower, more controllable flight. The Blueprint S frees
+    weight through Precision Pocket Forging in the 3 to 5 irons, which makes
+    the long irons much easier to hit. Most players are better off with the S,
+    or S long irons into T scoring irons.
+
+callaway-apex-ai200-vs-apex-ai300:
+  take: >
+    Both share the forged 455 face cup and Ai Smart Face, and are a degree
+    apart at the 7-iron (30 against 29). The real difference is shape: the
+    Ai200 is a compact hollow body, the Ai300 a larger forged cavity with more
+    offset (0.157 against 0.122 inches) and slightly longer mid-iron lengths.
+    A 10 to 20 handicap who wants forgiveness should start with the Ai300.
+
+callaway-apex-ai200-vs-apex-ai150:
+  take: >
+    Two hollow-body players distance irons a degree apart (30 against 31 at
+    the 7-iron). The Ai150 is the more compact head that replaced the Apex
+    Pro, with less offset (0.093 against 0.122 inches) and a face cup only
+    through the 7-iron. The Ai200 is the bigger, more forgiving option. Choose
+    the Ai150 if you want the look of a players iron; the Ai200 if you want
+    the extra help.
+
+callaway-apex-cb-2024-vs-apex-pro-2024:
+  take: >
+    The Apex CB is a compact forged cavity with a traditional 34-degree
+    7-iron; the Apex Pro is a hollow body with a cup face and tungsten low in
+    the head, a degree stronger at 33. The Pro is noticeably easier to hit in
+    the long irons. Many players combo Apex Pro long irons with Apex CB
+    scoring clubs.
+
+callaway-paradym-vs-paradym-x:
+  take: >
+    Same hollow-body Speed Frame build and face cup, but the Paradym X carries
+    more tungsten (up to 79 grams against 67), a larger profile and much more
+    offset (0.19 against 0.11 inches at the 7-iron), and is 1.5 degrees
+    stronger. It is the better choice for slower swings or a slice; the
+    standard Paradym suits a mid handicap who wants a cleaner look.
+
+callaway-paradym-ai-smoke-vs-elyte:
+  take: >
+    The Elyte is a degree weaker in the mid irons (29 against 28 at the
+    7-iron) while the 42-degree pitching wedge stays put, so long and mid
+    irons may fly slightly shorter but a little higher. The headline change is
+    the Ai 10x face. With near-identical offset, a used Ai Smoke set is the
+    value option; buy the Elyte for the newer face if prices are close.
+
+mizuno-pro-243-vs-pro-245:
+  take: >
+    Both are Grain Flow Forged HD with the same offset at the 7-iron (0.122
+    inches), but the Pro 245 is a hollow body with 46 grams of internal
+    tungsten in the long irons and is two degrees stronger at the 7-iron (30
+    against 32). The 243 is the cavity back for players who want feel and
+    distance control; the 245 for those who want help launching long irons.
+    A 245 long-iron, 243 short-iron combo is a common fit.
+
+mizuno-jpx-925-forged-vs-jpx-925-hot-metal:
+  take: >
+    The Hot Metal is two degrees stronger at the 7-iron (28 against 30) and
+    has much more offset (0.189 against 0.126 inches at the 7-iron), so it is
+    built for distance and slice correction. The 925 Forged is the softer,
+    more compact players distance head. A 15+ handicap will usually score
+    better with the Hot Metal; a 5 to 15 handicap who values feel should look
+    at the Forged.
+
+srixon-zx5-mkii-vs-zx7-mkii:
+  take: >
+    A degree apart at the 7-iron (31 against 32) and two at the pitching
+    wedge (44 against 46). The ZX5 Mk II has MainFrame face milling and a
+    wider sole for distance and forgiveness; the ZX7 Mk II has the narrowest
+    sole (15.1 mm at the 7-iron) and least offset in the line. The ZX5 suits
+    most single-digit to mid handicaps; the ZX7 is for confident ball
+    strikers. They combo neatly.
+
+srixon-zxi5-vs-zxi7:
+  take: >
+    The ZXi pair keeps the ZX Mk II loft charts (31 against 32 at the 7-iron)
+    and offsets, so the trade-off is the same: the ZXi5 is the forgiving
+    players distance head with MainFrame milling, the ZXi7 the softer
+    one-piece forging with PureFrame and the least offset. Note the published
+    lengths look a quarter inch longer than the Mk II only because Srixon
+    changed how it measures.
+
+cobra-king-tec-2024-vs-king-tec-x-2024:
+  take: >
+    The TEC X is the bigger, hollow-body sibling with a 70-gram internal
+    tungsten weight, 2.5 degrees stronger at the 7-iron (27 against 29.5) and
+    a degree more upright. The KING TEC is the compact forged head. Pick the
+    TEC X for maximum distance and launch, the TEC for a cleaner look and
+    better distance control.
+
+titleist-vokey-sm10-vs-vokey-sm11:
+  take: >
+    The loft and bounce matrix is almost identical between 46 and 60 degrees;
+    the SM11 adds a 44-degree option, drops the 62, and lowers the high-bounce
+    K lob wedge from 14 to 12 degrees of bounce. The real upgrades are the
+    grooves and face texture. If your SM10s still have sharp grooves, there is
+    no fitting reason to switch; on a budget, SM10 closeouts are the buy.
+
+cleveland-rtz-vs-rtz-2:
+  take: >
+    Same Z-Alloy idea (second generation in the RTZ 2) and the same 46 to
+    64-degree range, but the RTZ 2 adds a fifth grind (the 588, from 54 to 60 degrees) and
+    hosel cores tuned per loft and grind. If you like the RTZ grinds you
+    already play, the RTZ at its reduced price is the value pick; the RTZ 2 is
+    worth it if the 588 grind suits your swing.
+
+cleveland-rtz-2-vs-titleist-vokey-sm11:
+  take: >
+    Both run broad matrices (the RTZ 2 from 46 to 64 degrees, the SM11 from 44
+    to 60), so most golfers can match their gapping in either. The RTZ 2 has
+    the softer-feeling Z-Alloy and the higher-loft options; the SM11 has more
+    grinds per loft and a 44-degree pitching wedge option. Fit the grind and
+    bounce to your swing first; the brand is secondary.
+
+taylormade-mg5-vs-titleist-vokey-sm11:
+  take: >
+    The MG5 is fully forged, which most players will notice as a softer feel,
+    and its 46 to 60-degree range includes the wide-sole SX grind for steeper
+    swings. The SM11 covers a wider range from 44 degrees, with more bounce
+    options per loft. Choose by grind and feel: forged feel favours the MG5,
+    the bigger fitting matrix favours the SM11.
+
+taylormade-qi10-vs-qi35-drivers:
+  take: >
+    The Qi35 keeps 10K-class forgiveness in the Max head and adds a two-weight
+    adjustment system on the core and LS heads, plus a lighter Max Lite build.
+    For most golfers the forgiveness is similar, so a used Qi10 Max is still
+    one of the best value drivers; the Qi35 earns its price if you want the
+    adjustable weights or the lighter build.
+
+taylormade-qi35-vs-qi4d-drivers:
+  take: >
+    The Qi4D Max and Max Lite move to a forged aluminium body and the core
+    head gets four adjustable weights, while the whole line adds REAX shafts
+    fitted by rotation rate. Those are genuine changes but mostly fitting
+    tools. If you are not being fitted, a closeout or used Qi35 gives most of
+    the performance for far less.
+
+ping-g430-vs-g440-drivers:
+  take: >
+    Both use the same Trajectory Tuning 2.0 hosel and cover 9 to 12 degrees.
+    The G440 adds a movable backweight to every head, a lighter Free Hosel, a
+    larger 450 cc LST and, from 2026, the K that replaced the fixed-weight
+    G430 Max 10K. A used G430 Max or 10K is excellent value; buy the G440 if
+    you want the adjustable K or the bigger LST.
+
+ping-g425-vs-g430-drivers:
+  take: >
+    The G425 Max was already close to 10K MOI, so the forgiveness gap is
+    smaller than the model names suggest. The G430 brought the Carbonfly
+    crown on the LST and, from 2024, the Max 10K. For a budget buyer, a used
+    G425 Max remains one of the best price-to-forgiveness drivers; the G430 is
+    worth it for the 10K head or the carbon-crowned LST.
+
+titleist-gt-vs-gts-drivers:
+  take: >
+    The GTS doubles the thermoform material to 26 grams and adds the Speed
+    Sync face and front/back weights on every head. Lofts move to whole
+    degrees, 8 to 11, so check your current setting before ordering. There is
+    no GTS1, so slower swingers should still look at the GT1. For everyone
+    else, a GT2 or GT3 at closeout price is the value pick.
+
+titleist-tsr-vs-gt-drivers:
+  take: >
+    The GT replaced the TSR's all-titanium head with a thermoform crown and
+    moved the freed mass low and forward, and the GT3's CG track sits closer
+    to the face. Both families have a light head (TSR1, GT1) and a compact low
+    spin head (TSR4, GT4). A used TSR2 or TSR3 is the budget sweet spot; the
+    GT is a modest step if your current driver already fits.
+
+callaway-elyte-vs-quantum-drivers:
+  take: >
+    Quantum's change is the Tri-Force face, a thinner titanium layer bonded
+    to carbon, and its family has no plain core head: Max, Triple Diamond,
+    Triple Diamond Max, Max D and Max Fast. If you played the core Elyte, the
+    Quantum Max is the nearest match. With the Elyte now on closeout, it is
+    the value buy unless a fitting shows a clear gain.
+
+callaway-ai-smoke-vs-elyte-drivers:
+  take: >
+    The Elyte's Ai 10x face and Thermoforged Carbon crown are refinements of
+    the Ai Smoke idea. The practical difference for slower swingers is that
+    the Elyte Max Fast got an adjustable hosel back, where the Ai Smoke Max
+    Fast was glued. Otherwise a used Ai Smoke Max is close in forgiveness at a
+    lower price.
+
+cobra-ds-adapt-vs-optm-drivers:
+  take: >
+    Both use the FutureFit33 hosel with 33 loft and lie settings and the same
+    four-head line-up (LS, X, Max-K, Max-D). The OPTM adds AI-driven head
+    shaping meant to reduce twisting on off-centre hits. Since the
+    adjustability is identical, the DS-ADAPT on closeout is the value pick
+    for most golfers.
+
+pxg-black-ops-vs-lightning-drivers:
+  take: >
+    The Lightning uses much more carbon and a frequency-tuned face, and adds a
+    Tour Mid head between the low-spin Tour and the 10K-plus Max. Both keep
+    three weight ports with 2.5 to 20-gram weights. If the Black Ops or
+    Tour-1 already suits you, the upgrade is marginal; the Tour Mid is the
+    reason to look at Lightning.
+
+srixon-zxi-vs-zxi-rkt-drivers:
+  take: >
+    Both use the QTS 1.5 sleeve with twelve settings and the same three-head
+    layout (core, LS, Max). The RKT brings a new VR-Titanium face and the
+    Acousticore chassis, which mostly changes sound and stability. With the
+    ZXi now discounted, it is the better value for most golfers.
+
+callaway-opus-sp-vs-opus-sp-plus:
+  take: >
+    The SP+ is not a replacement but a scoring-loft specialist: 54 to 60
+    degrees only, with a larger Spin Pocket and high tungsten that push the
+    centre of gravity up for a lower, spinnier flight. The standard Opus SP
+    still covers 48 to 64 degrees. A common setup is Opus SP gap wedges with
+    SP+ sand and lob wedges, if you want the lower flight around the greens.

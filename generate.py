@@ -3039,11 +3039,11 @@ POPULAR_COMPARES = [
     "titleist-t200-2023-vs-t350",
     "titleist-620-cb-vs-620-mb",
     "titleist-620-cb-vs-t100",
-    "taylormade-p770-2025-vs-p790-2025",
+    "taylormade-p770-2024-vs-p790-2025",
     "taylormade-p770-2023-vs-p790-2023",
     "taylormade-p790-2023-vs-p790-2025",
     "taylormade-p7mb-2023-vs-p7mc-2023",
-    "taylormade-p770-2025-vs-p7cb",
+    "taylormade-p770-2024-vs-p7cb",
     "taylormade-stealth-vs-qi",
     "ping-g430-vs-g440",
     "ping-g425-vs-g430",
@@ -3080,6 +3080,42 @@ POPULAR_COMPARES = [
     "pxg-black-ops-vs-lightning-drivers",
     "srixon-zxi-vs-zxi-rkt-drivers",
 ]
+
+
+# Comparisons outside the Google-indexable set that still earned Bing
+# impressions (Bing Webmaster Tools, Jun-Dec 2026). They keep the
+# googlebot-only noindex so Bing can go on ranking them. Every other
+# non-indexable pair is noindexed for all engines: across six months only 20
+# of ~1,570 compare pages showed up in Bing at all, so the rest were index
+# weight with no visits. They stay live (no 404s) as internal navigation.
+BING_KEEP_COMPARES = {
+    "titleist-t250-vs-t350-2025",
+    "ping-g20-vs-g25",
+    "titleist-681-forged-vs-680",
+    "wilson-staff-model-cb-2026-vs-staff-model-xb-2026",
+    "pxg-0311-p-gen4-vs-0311-p-gen6",
+    "miura-cb-301-vs-tc-201",
+    "taylormade-m2-vs-m4",
+    "ping-s57-vs-s56",
+    "ping-i525-vs-g430",
+}
+
+
+# Hand-written verdicts for the comparisons people search most, kept in
+# data/compare_notes.yaml (slug -> take). Everything else on a compare page is
+# generated from the spec data; this is the part a golfer would get from
+# someone who knows both clubs. The build fails if a note names a slug that
+# no longer exists, so a renamed pair cannot silently lose its note.
+COMPARE_NOTES = yaml.safe_load(
+    open(os.path.join(ROOT, "data", "compare_notes.yaml"), encoding="utf-8")) or {}
+
+
+def compare_take(slug):
+    note = COMPARE_NOTES.get(slug)
+    if not note:
+        return ""
+    return (f'<div class="note"><p><strong>Our take:</strong> {esc(note["take"].strip())}</p>'
+            f'</div>')
 
 
 def on_popular_line(m):
@@ -3130,6 +3166,41 @@ def shared_ref_club(aspec, bspec):
         return "7"
     common.sort(key=lambda c: (aspec[c]["loft"], club_sort_key(c)))
     return common[len(common) // 2] if common else None
+
+
+GAP_WEDGE_KEYS = ("UW", "GW", "AW", "A")
+
+
+def set_gap_wedge(spec):
+    """The set's own gap wedge (the first club after the PW), if it has one."""
+    for c in GAP_WEDGE_KEYS:
+        if spec.get(c, {}).get("loft") is not None:
+            return c
+    return None
+
+
+def loft_direction(aspec, bspec):
+    """How b's lofts run against a's: 'stronger', 'weaker' or 'mixed'.
+
+    One answer for every place a compare page states it (analysis, FAQ and
+    verdict). The reference club (usually the 7-iron) and the set average must
+    agree; when they point opposite ways the honest answer is "mixed", which is
+    what produced self-contradicting pages before.
+    """
+    ref = shared_ref_club(aspec, bspec)
+    shared = [c for c in aspec if c in bspec
+              and aspec[c].get("loft") is not None and bspec[c].get("loft") is not None]
+    if not ref or not shared:
+        return None
+    d_ref = bspec[ref]["loft"] - aspec[ref]["loft"]
+    avg = sum(bspec[c]["loft"] - aspec[c]["loft"] for c in shared) / len(shared)
+    if d_ref == 0 and abs(avg) < 0.25:
+        return None
+    if d_ref < 0 and avg <= 0 or d_ref == 0 and avg < 0:
+        return "stronger"
+    if d_ref > 0 and avg >= 0 or d_ref == 0 and avg > 0:
+        return "weaker"
+    return "mixed"
 
 
 def carry_yards(deg):
@@ -3215,11 +3286,28 @@ def compare_analysis(a, b, label_a, label_b, aspec, bspec, generation=False):
                 else:
                     text += "."
             if "PW" in shared and deltas["PW"]:
-                pw = min(aspec["PW"]["loft"], bspec["PW"]["loft"])
-                text += (f" The pitching wedges are {num(aspec['PW']['loft'])}° and "
-                         f"{num(bspec['PW']['loft'])}°; the stronger one leaves a "
-                         f"{num(round(abs(50 - pw), 1))}° jump to a 50° gap wedge, which "
-                         f"matters when planning wedge gapping.")
+                ga, gb = set_gap_wedge(aspec), set_gap_wedge(bspec)
+                pwa, pwb = aspec["PW"]["loft"], bspec["PW"]["loft"]
+                text += (f" The pitching wedges are {num(pwa)}° and {num(pwb)}°")
+                if ga and gb:
+                    # Both sets carry their own gap wedge: the honest number is
+                    # each set's own PW-to-gap step, not a jump to a generic 50°.
+                    sa = round(aspec[ga]["loft"] - pwa, 1)
+                    sb = round(bspec[gb]["loft"] - pwb, 1)
+                    if sa == sb:
+                        text += (f", and each set's own gap wedge sits {num(sa)}° above "
+                                 f"its pitching wedge, so wedge gapping works the same way "
+                                 f"in both.")
+                    else:
+                        text += (f". Each set includes its own gap wedge, {num(sa)}° above "
+                                 f"the PW in the {label_a} and {num(sb)}° above it in the "
+                                 f"{label_b}, which matters when planning the wedges below.")
+                else:
+                    pw = min(pwa, pwb)
+                    step = round(abs(50 - pw), 1)
+                    text += (f"; paired with a typical 50° gap wedge, the stronger one "
+                             f"leaves a {num(step)}° step, which matters when planning "
+                             f"wedge gapping.")
             paras.append(text)
 
         lie_a, lie_b = aspec[ref].get("lie"), bspec[ref].get("lie")
@@ -3234,8 +3322,16 @@ def compare_analysis(a, b, label_a, label_b, aspec, bspec, generation=False):
             longer = label_a if len_a > len_b else label_b
             bits.append(f"the {longer} {noun} is {num(round(abs(len_a - len_b), 2))} "
                         f"inches longer ({num(len_a)}\" vs {num(len_b)}\")")
+        off_a, off_b = aspec[ref].get("offset"), bspec[ref].get("offset")
+        if off_a is not None and off_b is not None and off_a != off_b:
+            more = label_a if off_a > off_b else label_b
+            bits.append(f"the {more} {noun} has more offset ({num(max(off_a, off_b))}\" "
+                        f"against {num(min(off_a, off_b))}\"), which helps square the face "
+                        f"and fight a slice but looks less compact at address")
         if bits and not identical:
             paras[-1] += " Beyond loft, " + "; ".join(bits) + "."
+        elif bits:
+            paras[-1] += " " + "; ".join(bits)[0].upper() + "; ".join(bits)[1:] + "."
 
     # --- set make-up ----------------------------------------------------------
     if a["specs"] and b["specs"]:
@@ -3297,8 +3393,15 @@ def compare_analysis(a, b, label_a, label_b, aspec, bspec, generation=False):
                         f"low and outward, usually giving higher launch and more ball speed "
                         f"on off-centre strikes than the {sd}, at some cost in feel.")
         elif ta["hollow"] and tb["hollow"]:
-            cons.append("Both use hollow-body heads, so both trade a little feel for face "
-                        "flex and launch help.")
+            # When the shared listing already says "hollow body", only the
+            # consequence is new; repeating "both use hollow-body heads" read
+            # as filler.
+            if cons and cons[-1].startswith("Both heads are listed as") and "hollow" in cons[-1]:
+                cons[-1] = cons[-1][:-1] + (", so both trade a little feel for face "
+                                            "flex and launch help.")
+            else:
+                cons.append("Both use hollow-body heads, so both trade a little feel for "
+                            "face flex and launch help.")
         if ta["tungsten"] != tb["tungsten"]:
             tw = label_a if ta["tungsten"] else label_b
             cons.append(f"The {tw} adds tungsten weighting, which lowers the centre of "
@@ -3372,6 +3475,14 @@ def compare_analysis(a, b, label_a, label_b, aspec, bspec, generation=False):
             ans = (f"No. Both have a {num(la)}° {noun} and the same loft on every club "
                    f"they share, so neither is stronger lofted. The difference is in "
                    f"construction and feel.")
+        elif loft_direction(aspec, bspec) == "mixed":
+            st = full_a if d > 0 else label_b
+            ot = label_b if d > 0 else full_a
+            ans = (f"Only partly. At the {noun} the {st} is stronger ({num(min(la, lb))}° "
+                   f"against {num(max(la, lb))}°, worth {carry_yards(abs(d))} of carry), "
+                   f"but averaged across all the clubs both sets share the {ot} "
+                   f"is stronger, so neither set is stronger throughout. Compare the full "
+                   f"table above club by club.")
         elif d > 0:
             ans = (f"Yes. The {full_a} {noun} is {num(la)}° against {num(lb)}° for the "
                    f"{label_b}, {num(abs(d))}° stronger, which is worth "
@@ -3697,6 +3808,7 @@ def wedge_compare_page(a, b, brands, indexed=False, generation=False):
   {analysis}
 
   <h2>Which should you choose?</h2>
+  {compare_take(slug)}
   <p>{esc(verdict)}</p>
   <p>Both option charts are reproduced in full on their own pages:
   <a href="{a['url']}">{esc(a['brand'])} {esc(a['model'])} specs</a> and
@@ -3708,6 +3820,7 @@ def wedge_compare_page(a, b, brands, indexed=False, generation=False):
 {compare_sticky_bar(a, b)}
 """
     page(url, title, desc, body, brands, [bc] + ([faq_ld] if faq_ld else []),
+         noindex=not indexed and slug not in BING_KEEP_COMPARES,
          googlebot_noindex=not indexed)
     return slug
 
@@ -3950,6 +4063,7 @@ def driver_compare_page(a, b, brands, indexed=False, generation=False):
   {analysis}
 
   <h2>Which should you choose?</h2>
+  {compare_take(slug)}
   <p>{esc(verdict)}</p>
   <p>Both families are charted in full on their own pages:
   <a href="{a['url']}">{esc(a['brand'])} {esc(a['model'])} {WOOD_NOUN[a['club_type']]} specs</a> and
@@ -3961,6 +4075,7 @@ def driver_compare_page(a, b, brands, indexed=False, generation=False):
 {compare_sticky_bar(a, b)}
 """
     page(url, title, desc, body, brands, [bc] + ([faq_ld] if faq_ld else []),
+         noindex=not indexed and slug not in BING_KEEP_COMPARES,
          googlebot_noindex=not indexed)
     return slug
 
@@ -4063,16 +4178,15 @@ def compare_page(a, b, brands, indexed=False, generation=False):
 
     # verdict text driven by the actual loft deltas
     if diffs:
-        stronger = sum(1 for _, va, vb in diffs if vb < va)
-        weaker = sum(1 for _, va, vb in diffs if vb > va)
-        if stronger > weaker:
-            delta = max(abs(vb - va) for _, va, vb in diffs)
+        direction = loft_direction(aspec, bspec)
+        if direction == "stronger":
+            delta = max(va - vb for _, va, vb in diffs)
             verdict = (f"The {b['model']} is the stronger-lofted set — up to "
                        f"{num(round(delta, 1))}° stronger than the {a['model']} on matching "
                        f"clubs. Expect longer carry per numbered iron but a flatter descent "
                        f"angle; gapping at the wedge end is where that shows up.")
-        elif weaker > stronger:
-            delta = max(abs(vb - va) for _, va, vb in diffs)
+        elif direction == "weaker":
+            delta = max(vb - va for _, va, vb in diffs)
             verdict = (f"The {b['model']} is the weaker-lofted set — up to "
                        f"{num(round(delta, 1))}° weaker than the {a['model']}. That trades "
                        f"raw distance for a steeper landing angle and more predictable "
@@ -4123,7 +4237,11 @@ def compare_page(a, b, brands, indexed=False, generation=False):
   {analysis}
 
   <h2>Which should you choose?</h2>
+  {compare_take(slug)}
   <p>{esc(verdict)}</p>
+  <p>To see what either set's lofts mean for your own yardages, enter your 7-iron
+  carry in the <a href="/golf-club-distance-chart/">golf club distance chart and
+  gapping calculator</a>.</p>
   <p>Both charts are reproduced in full on their own pages:
   <a href="{a['url']}">{esc(a['brand'])} {esc(a['model'])} specs</a> and
   <a href="{b['url']}">{esc(b['brand'])} {esc(b['model'])} specs</a>.</p>
@@ -4134,6 +4252,7 @@ def compare_page(a, b, brands, indexed=False, generation=False):
 {compare_sticky_bar(a, b)}
 """
     page(url, title, desc, body, brands, [bc] + ([faq_ld] if faq_ld else []),
+         noindex=not indexed and slug not in BING_KEEP_COMPARES,
          googlebot_noindex=not indexed)
     return slug
 
@@ -4758,6 +4877,11 @@ REDIRECTS = {
     # P770 now pair with those rather than with the 2020 generation.
     "/compare/taylormade-p7mb-vs-p7cb/": "/compare/taylormade-p7mb-2023-vs-p7cb/",
     "/compare/taylormade-p7mc-vs-p770-2023/": "/compare/taylormade-p770-2023-vs-p7mc-2023/",
+    # The 2024 P770 was labelled "(2025)"; US retail and search use 2024.
+    "/taylormade/p770-2025-irons/": "/taylormade/p770-2024-irons/",
+    "/compare/taylormade-p770-2023-vs-p770-2025/": "/compare/taylormade-p770-2023-vs-p770-2024/",
+    "/compare/taylormade-p770-2025-vs-p790-2025/": "/compare/taylormade-p770-2024-vs-p790-2025/",
+    "/compare/taylormade-p770-2025-vs-p7cb/": "/compare/taylormade-p770-2024-vs-p7cb/",
 }
 
 
@@ -8928,6 +9052,12 @@ def main():
         pairs_built.append((slug, a, b, indexed))
         compares_by_key[a["key"]].append((slug, b))
         compares_by_key[b["key"]].append((slug, a))
+    stale = sorted(set(COMPARE_NOTES) - all_slugs)
+    if stale:
+        print("compare_notes.yaml slugs with no compare page:", file=sys.stderr)
+        for s_ in stale:
+            print("  -", s_, file=sys.stderr)
+        sys.exit(1)
     compares_index(pairs_built, brands)
 
     for m in models:

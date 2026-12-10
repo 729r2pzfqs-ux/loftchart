@@ -8,7 +8,7 @@ year_discontinued: 2024
 category: players
 construction: forged hollow body
 material: forged 4140 carbon steel face with a forged 8620 carbon steel body
-successor: TaylorMade P770 (2025)
+successor: TaylorMade P770 (2024)
 predecessor: P770
 description: >
   The 2023 P770 is the compact hollow body that sits between the P7MC blade-ish
@@ -86,8 +86,8 @@ sources:
 related_models:
   - slug: "taylormade/p770-irons"
     label: "Predecessor: TaylorMade P770"
-  - slug: "taylormade/p770-2025-irons"
-    label: "Successor: TaylorMade P770 (2025)"
+  - slug: "taylormade/p770-2024-irons"
+    label: "Successor: TaylorMade P770 (2024)"
   - slug: "taylormade/p790-2023-irons"
     label: "Distance sibling: TaylorMade P790 (2023)"
   - slug: "taylormade/p7mc-2023-irons"
