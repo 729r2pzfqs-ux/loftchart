@@ -70,7 +70,7 @@ stock_shafts:
     flex: ["R", "S"]
 sources:
   - "golfclubspec.com (Equip2Golf) 'MacGregor | Tourney VIP 1025C Forged', iron_results.php?id=138 — the full 2-PW loft/lie/length table used here (column alignment verified against the raw HTML cells), plus the stock shaft and grip notes and the steel-length basis"
-  - "macgregorgolf.com official 1025C product page, 1 February 2003 Wayback capture (web.archive.org/web/20030201094318id_/http://www.macgregorgolf.com:80/irons/1025c.html) — corroborates forged 1025 construction, nickel chrome finish, the exact stock shafts and the 0-36 handicapper / 23-percent-larger-cavity positioning"
+  - "macgregorgolf.com official 1025C product page, 1 February 2003 Wayback capture (https://web.archive.org/web/20030201094318/http://www.macgregorgolf.com:80/irons/1025c.html) — corroborates forged 1025 construction, nickel chrome finish, the exact stock shafts and the 0-36 handicapper / 23-percent-larger-cavity positioning"
   - "The GolfWorks Maltby MPF ratings chart (golfworks.com/content/PDFs/Head_MPFs/MPFRatingsChart.pdf) — lists 'MACGREGOR V-Foil 1025c (forged)' as a 2001 introduction, the year recorded here; golfclubspec files the specs under 2002"
   - "Note: MacGregor never published per-club offset or bounce for this model; those keys are omitted. No end-of-production year was published — the V-FOIL era gave way to MACTEC from 2004, but the date is unverified, so year_discontinued is left open"
 related_models:

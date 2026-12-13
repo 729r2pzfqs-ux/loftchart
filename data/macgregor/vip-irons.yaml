@@ -60,7 +60,7 @@ stock_shafts:
     material: steel
     flex: ["R", "S"]
 sources:
-  - "macgregorgolf.com official VIP product page, 28 December 2010 Wayback capture (web.archive.org/web/20101228161205id_/http://macgregorgolf.com/clubs/irons/vip.php) — the full manufacturer loft/lie/length table used here, KBS Tour stock shaft, forged-1020/muscle-cavity construction copy"
+  - "macgregorgolf.com official VIP product page, 28 December 2010 Wayback capture (https://web.archive.org/web/20101228161205/http://macgregorgolf.com/clubs/irons/vip.php) — the full manufacturer loft/lie/length table used here, KBS Tour stock shaft, forged-1020/muscle-cavity construction copy"
   - "Note: the earlier 17 April 2010 capture of the same page misprints the 5-iron loft as 21 degrees; the December 2010 capture and all later ones correct it to 27 degrees, which fits the ladder and is used here"
   - "MyGolfSpy 'MacGregor 2009 VIP irons, DCT, Captiva putter' (19 July 2008) — the VIP Pro prototype tour sighting and relaunch timeline"
   - "golfbusinessnews.com 'Golfsmith acquires rights to MacGregor Golf' (May 2009) — the brand's passage to Golfsmith, dating the relaunch era; no end-of-production year was ever published, so year_discontinued is left open (the page was still being served unchanged into 2012)"
