@@ -73,7 +73,7 @@ stock_shafts:
     weight: "116g"
     flex: ["S"]
 sources:
-  - "macgregorgolf.com official 'The All New MT PRO-M Irons' page, 19 January 2008 Wayback capture (web.archive.org/web/20080119110201id_/http://www.macgregorgolf.com:80/mt_pro-m_irons.asp) — the full manufacturer spec table used here (loft, lie, length, D3 swing weight, .355 taper tip), stock shafts and grips, left-hand availability"
+  - "macgregorgolf.com official 'The All New MT PRO-M Irons' page, 19 January 2008 Wayback capture (https://web.archive.org/web/20080119110201/http://www.macgregorgolf.com:80/mt_pro-m_irons.asp) — the full manufacturer spec table used here (loft, lie, length, D3 swing weight, .355 taper tip), stock shafts and grips, left-hand availability"
   - "The GolfWorks Maltby MPF ratings chart (golfworks.com/content/PDFs/Head_MPFs/MPFRatingsChart.pdf) — lists the MT Pro M heads as 2008 introductions"
   - "MyGolfSpy 'History's Mysteries: The Demise of MacGregor Golf' — MacGregor ceased US operations in February 2009, which sets year_discontinued; the brand rights passed to Golfsmith in May 2009"
 related_models:

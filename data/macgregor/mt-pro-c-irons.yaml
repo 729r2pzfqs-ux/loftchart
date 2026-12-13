@@ -72,7 +72,7 @@ stock_shafts:
     weight: "116g"
     flex: ["S"]
 sources:
-  - "macgregorgolf.com official 'The All New MT PRO-C Irons' page, 29 January 2008 Wayback capture (web.archive.org/web/20080129075249id_/http://www.macgregorgolf.com:80/mt_pro-c_irons.asp) — the full manufacturer spec table used here (identical cell-for-cell to the MT PRO-M's), stock shafts and grips, and the 'updated version of the VIP Tour Iron' positioning"
+  - "macgregorgolf.com official 'The All New MT PRO-C Irons' page, 29 January 2008 Wayback capture (https://web.archive.org/web/20080129075249/http://www.macgregorgolf.com:80/mt_pro-c_irons.asp) — the full manufacturer spec table used here (identical cell-for-cell to the MT PRO-M's), stock shafts and grips, and the 'updated version of the VIP Tour Iron' positioning"
   - "The GolfWorks Maltby MPF ratings chart (golfworks.com/content/PDFs/Head_MPFs/MPFRatingsChart.pdf) — lists the MT Pro C heads as 2008 introductions"
   - "MyGolfSpy 'History's Mysteries: The Demise of MacGregor Golf' — MacGregor ceased US operations in February 2009, which sets year_discontinued"
 related_models:
