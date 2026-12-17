@@ -4882,6 +4882,12 @@ REDIRECTS = {
     "/compare/taylormade-p770-2023-vs-p770-2025/": "/compare/taylormade-p770-2023-vs-p770-2024/",
     "/compare/taylormade-p770-2025-vs-p790-2025/": "/compare/taylormade-p770-2024-vs-p790-2025/",
     "/compare/taylormade-p770-2025-vs-p7cb/": "/compare/taylormade-p770-2024-vs-p7cb/",
+    # Old pair URLs Google still crawls (Search Console 404s, Dec 2026). The
+    # Stealth HD pair now puts the Stealth first; the other two pairs skip a
+    # generation and are no longer built, so they point at the newer model.
+    "/compare/taylormade-stealth-hd-vs-stealth/": "/compare/taylormade-stealth-vs-stealth-hd/",
+    "/compare/mizuno-jpx-825-vs-jpx-900-hot-metal/": "/mizuno/jpx-900-hot-metal-irons/",
+    "/compare/titleist-t200-vs-t200-2023/": "/titleist/t200-2023-irons/",
 }
 
 
