@@ -1,0 +1,86 @@
+brand: Callaway
+brand_slug: callaway
+model: Full Toe SP
+slug: full-toe-sp-wedges
+club_type: wedges
+year_introduced: 2026
+year_discontinued: null
+current_as_of: "2026-12"
+category: specialty
+construction: forged face on a cast body with a Spin Pocket, full-face Spin Gen 2.0 grooves and a high-toe profile
+material: 1025 carbon steel face, 8620 carbon steel body
+successor: null
+predecessor: Callaway JAWS Raw Full Toe
+description: >
+  The Full Toe SP is Callaway's 2026 high-toe wedge, announced on 21 August 2026 and at
+  retail from 4 September. It brings the full-toe shape back on the Opus SP platform: a
+  forged 1025 face on a cast 8620 body, with a Spin Pocket that moves mass upward and
+  Spin Gen 2.0 grooves across the whole face, which Callaway says cover about 44% more
+  area than a conventional 60-degree wedge. Four stock lofts from 54 to 60 degrees use
+  the J Grind in both hands. A 62-degree head is custom order and right-hand only, with
+  a choice of the J Grind or the wider JW Grind. Swing weight is D5 throughout.
+grinds:
+  - code: J
+    name: J Grind
+    description: >
+      Lower effective bounce with aggressive heel relief and added camber, so the face
+      opens easily while staying stable on fuller shots. Offered at every loft.
+  - code: JW
+    name: JW Grind
+    description: >
+      A wider, higher-bounce version of the sole for bunker play, on the custom-order
+      62° head only.
+specs:
+  - loft: 54.0
+    bounce: 10.0
+    grind: J
+    lie: 64.0
+    length: 35.25
+  - loft: 56.0
+    bounce: 10.0
+    grind: J
+    lie: 64.0
+    length: 35.25
+  - loft: 58.0
+    bounce: 8.0
+    grind: J
+    lie: 64.0
+    length: 35.0
+  - loft: 60.0
+    bounce: 8.0
+    grind: J
+    lie: 64.0
+    length: 35.0
+  - loft: 62.0
+    bounce: 6.0
+    grind: J
+    lie: 64.0
+    length: 35.0
+  - loft: 62.0
+    bounce: 14.0
+    grind: JW
+    lie: 64.0
+    length: 35.0
+stock_shafts:
+  - name: "True Temper Dynamic Gold S200"
+    material: steel
+    flex: ["S"]
+sources:
+  - "Callaway's own Full Toe SP product page, specifications table (https://www.callawaygolf.com/golf-clubs/wedges/wedges-2026-full-toe-sp-chrome.html, accessed 28 December 2026) — lofts, bounces, grinds, 64-degree lie, lengths, D5 swing weight, hand availability, stock shaft and construction."
+  - "GolfWRX launch report, 21 August 2026 (https://golfwrx.com/?p=784770) — announcement date and 4 September 2026 retail date."
+  - "MyGolfSpy Full Toe SP report (https://mygolfspy.com/news-opinion/callaway-full-toe-sp-wedges-the-high-toe-gets-its-franchise-back/) — its place after two earlier Full Toe generations, basis for the predecessor given here."
+related_models:
+  - slug: "callaway/jaws-raw-full-toe-wedges"
+    label: "Predecessor: Callaway JAWS Raw Full Toe"
+  - slug: "callaway/opus-sp-wedges"
+    label: "Same platform: Callaway Opus SP"
+faq:
+  - q: "What lofts does the Callaway Full Toe SP come in?"
+    a: "54, 56, 58 and 60 degrees as stock, plus a custom-order 62 degree head for right-handers."
+  - q: "What is the bounce on the Callaway Full Toe SP?"
+    a: "10 degrees on the 54 and 56, and 8 on the 58 and 60. The 62 comes with 6 degrees on the J Grind or 14 on the JW Grind."
+  - q: "How is the Full Toe SP different from the JAWS Raw Full Toe?"
+    a: "It moves to a forged face with a Spin Pocket and Spin Gen 2.0 grooves, drops the 58 and 60 degree heads from 10 degrees of bounce to 8, and adds a 62 degree option."
+  - q: "Is the Callaway Full Toe SP available left-handed?"
+    a: "Yes, in 54, 56, 58 and 60 degrees. The 62 degree heads are right-hand only."
+confidence: high

@@ -1,0 +1,120 @@
+brand: Tour Edge
+brand_slug: tour-edge
+model: Exotics 2.0
+slug: exotics-2-0-fairway-wood
+club_type: fairway_wood
+year_introduced: 2026
+year_discontinued: null
+current_as_of: "2026-12"
+category: flagship
+construction: titanium cup face brazed to a stainless steel body on the LS 2.0; shallow-face steel head on the Max 2.0
+material: titanium / stainless steel
+successor: null
+predecessor: Tour Edge Exotics Max and LS
+description: >
+  The Exotics 2.0 fairway woods were announced with Tour Edge's Exotics 2.0 drivers on 8
+  December 2026 and reach retail on 15 January 2027. The Max 2.0 is the shallow,
+  forgiving head, in five lofts from 15 to 24 degrees on a fixed hosel. The LS 2.0 is
+  the lower-spin head, with a titanium cup face brazed to a stainless steel body,
+  swappable 20 g and 5 g weights and an eight-setting hosel, in four lofts from 13 to 21
+  degrees. The LS 2.0 is built a quarter to half an inch longer and plays flatter lies.
+  Women's builds are an inch shorter.
+variants:
+  - name: Exotics Max 2.0
+    description: >
+      The shallow, high-launch head with a fixed hosel and a 10 g adjustable rear
+      tungsten weight, from a 168 cc 3-wood to a 164 cc 9-wood. Only the 15° 3-wood is
+      offered left-handed.
+  - name: Exotics LS 2.0
+    description: >
+      The low-spin head with a brazed titanium cup face, 20 g front and 5 g rear weights
+      and the adjustable hosel. The 3-woods are 165 cc, the 18° and 21° heads 160 cc.
+      Right-hand only.
+specs:
+  - variant: Exotics Max 2.0
+    loft: 15.0
+    lie: 57.0
+    length: 43.0
+  - variant: Exotics Max 2.0
+    loft: 16.5
+    lie: 58.0
+    length: 43.0
+  - variant: Exotics Max 2.0
+    loft: 18.0
+    lie: 58.0
+    length: 42.0
+  - variant: Exotics Max 2.0
+    loft: 21.0
+    lie: 59.0
+    length: 41.5
+  - variant: Exotics Max 2.0
+    loft: 24.0
+    lie: 59.5
+    length: 41.25
+  - variant: Exotics LS 2.0
+    loft: 13.0
+    lie: 56.5
+    length: 43.25
+  - variant: Exotics LS 2.0
+    loft: 15.0
+    lie: 56.5
+    length: 43.25
+  - variant: Exotics LS 2.0
+    loft: 18.0
+    lie: 57.5
+    length: 42.25
+  - variant: Exotics LS 2.0
+    loft: 21.0
+    lie: 58.0
+    length: 42.0
+hosel:
+  system: "8-setting adjustable hosel (LS 2.0 only)"
+  loft_range: "±1.5°"
+  positions: 8
+  lie_effect: >
+    No setting plays flatter than the stated lie; the Draw side of the dial goes up to
+    3° upright.
+  notes: >
+    Only the LS 2.0 heads adjust; the Max 2.0 has a fixed hosel. Tour Edge prints the
+    resulting loft and lie for each LS 2.0 head, and the changes are the same on all
+    four, so they are shown here relative to standard. The 15° head covers 13.5° to
+    16.5°.
+  settings:
+    - { setting: "Standard", loft: "std", lie: "std" }
+    - { setting: "−0.75°", loft: "−0.75°", lie: "0.5° upright" }
+    - { setting: "−1.5°", loft: "−1.5°", lie: "1° upright" }
+    - { setting: "−0.75° / Draw", loft: "−0.75°", lie: "2° upright" }
+    - { setting: "Std / Draw", loft: "std", lie: "3° upright" }
+    - { setting: "+0.75° / Draw", loft: "+0.75°", lie: "2.5° upright" }
+    - { setting: "+1.5°", loft: "+1.5°", lie: "1.5° upright" }
+    - { setting: "+0.75°", loft: "+0.75°", lie: "0.5° upright" }
+stock_shafts:
+  - name: "Fujikura Ventus Blue/Black"
+    material: graphite
+    flex: ["R", "S", "X"]
+  - name: "Fujikura Ventus Red/Black"
+    material: graphite
+    weight: "63 g"
+    flex: ["R", "S"]
+  - name: "Fujikura Ventus White/Black (Max 2.0)"
+    material: graphite
+    weight: "44.5-46.5 g"
+    flex: ["A", "R", "S"]
+sources:
+  - "Tour Edge's own Exotics Max 2.0 Fairway product page (https://www.touredge.com/products/exotics-max-2-0-fairway, accessed 28 December 2026) — lofts, lies, lengths, head volumes, handedness and stock shafts."
+  - "Tour Edge's own Exotics LS 2.0 Fairway product page (https://www.touredge.com/products/exotics-ls-2-0-fairway, accessed 28 December 2026) — the same figures for the LS 2.0 and its eight-setting loft and lie table."
+  - "Tour Edge press release, 8 December 2026 (https://www.touredge.com/blogs/news/tour-edge-introduces-exotics-2-0-family-of-metalwoods) — announcement date used for year_introduced, retail date of 15 January 2027, the same lofts and handedness, and the construction and weighting details."
+  - "Golf Digest Exotics 2.0 launch report (https://www.golfdigest.com/story/tour-edge-exotics-2-0-drivers-fairway-woods-hybrids-what-you-need-to-know) — the Max 2.0 fairway's fixed hosel and steel construction."
+related_models:
+  - slug: "tour-edge/exotics-2-0-driver"
+    label: "Same family: Tour Edge Exotics 2.0 drivers"
+  - slug: "tour-edge/exotics-2-0-hybrid"
+    label: "Same family: Tour Edge Exotics 2.0 hybrid"
+faq:
+  - q: "What lofts do the Tour Edge Exotics 2.0 fairway woods come in?"
+    a: "The Max 2.0 comes in 15, 16.5, 18, 21 and 24 degrees and the LS 2.0 in 13, 15, 18 and 21."
+  - q: "Are the Tour Edge Exotics 2.0 fairway woods adjustable?"
+    a: "The LS 2.0 is: its eight-setting hosel moves loft up to 1.5 degrees either way and lie up to 3 degrees upright. The Max 2.0 has a fixed hosel."
+  - q: "How long is the Exotics 2.0 3-wood?"
+    a: "The Max 2.0 3-wood is 43 inches and the LS 2.0 3-wood 43.25 inches, with women's builds one inch shorter."
+confidence: high

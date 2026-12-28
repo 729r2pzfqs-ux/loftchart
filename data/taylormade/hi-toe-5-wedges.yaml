@@ -1,0 +1,141 @@
+brand: TaylorMade
+brand_slug: taylormade
+model: Hi-Toe 5
+slug: hi-toe-5-wedges
+club_type: wedges
+year_introduced: 2026
+year_discontinued: null
+current_as_of: "2026-12"
+category: specialty
+construction: fully forged, saw-milled grooves, raw face with Spin Tread
+material: forged soft carbon steel
+successor: null
+predecessor: TaylorMade Hi-Toe 4
+description: >
+  The Hi-Toe 5 is the 2026 generation of TaylorMade's high-toe wedge, announced on 13
+  August 2026 and at retail from 3 September. It is the first forged Hi-Toe, taking the
+  forged construction and saw-milled grooves of the MG5 and keeping the raw Spin Tread
+  face, with full-face grooves from 54 degrees up. The five All Terrain grinds carry
+  over from the Hi-Toe 4, but the matrix is smaller: 14 loft, bounce and grind
+  combinations against 17, with the 56-degree head now offered in ATS and ATW only. The
+  low-bounce ATC is custom order only. The stock finish is Aged Copper, with Satin
+  Chrome by custom order.
+grinds:
+  - code: ATS
+    name: ATS (All Terrain Standard)
+    description: >
+      The standard sole, offered at every loft, with a four-way camber and a slightly
+      wider sole for most swings and turf.
+  - code: ATV
+    name: ATV (All Terrain Versatility)
+    description: >
+      A concave sole with asymmetric bounce, for players who open the face often and for
+      firm turf.
+  - code: ATX
+    name: ATX (All Terrain XTRA)
+    description: >
+      A wider mid-bounce sole built with three ledges for stability through the turf.
+  - code: ATW
+    name: ATW (All Terrain Wide)
+    description: >
+      The widest sole and highest bounce in the line, aimed at bunkers and soft turf.
+  - code: ATC
+    name: ATC (All Terrain C)
+    description: >
+      The lowest-bounce option, for tight lies. Custom order only.
+specs:
+  - loft: 50.0
+    bounce: 9.0
+    grind: ATS
+    lie: 64.0
+    length: 35.5
+  - loft: 52.0
+    bounce: 9.0
+    grind: ATS
+    lie: 64.0
+    length: 35.5
+  - loft: 54.0
+    bounce: 10.0
+    grind: ATS
+    lie: 64.0
+    length: 35.25
+  - loft: 56.0
+    bounce: 10.0
+    grind: ATS
+    lie: 64.0
+    length: 35.25
+  - loft: 56.0
+    bounce: 14.0
+    grind: ATW
+    lie: 64.0
+    length: 35.25
+  - loft: 58.0
+    bounce: 8.0
+    grind: ATC
+    lie: 64.0
+    length: 35.0
+  - loft: 58.0
+    bounce: 10.0
+    grind: ATS
+    lie: 64.0
+    length: 35.0
+  - loft: 58.0
+    bounce: 11.0
+    grind: ATV
+    lie: 64.0
+    length: 35.0
+  - loft: 58.0
+    bounce: 12.0
+    grind: ATX
+    lie: 64.0
+    length: 35.0
+  - loft: 60.0
+    bounce: 8.0
+    grind: ATC
+    lie: 64.0
+    length: 35.0
+  - loft: 60.0
+    bounce: 10.0
+    grind: ATS
+    lie: 64.0
+    length: 35.0
+  - loft: 60.0
+    bounce: 11.0
+    grind: ATV
+    lie: 64.0
+    length: 35.0
+  - loft: 60.0
+    bounce: 12.0
+    grind: ATX
+    lie: 64.0
+    length: 35.0
+  - loft: 60.0
+    bounce: 14.0
+    grind: ATW
+    lie: 64.0
+    length: 35.0
+stock_shafts:
+  - name: "KBS Hi-Rev 2.0"
+    material: steel
+    weight: "115 g"
+  - name: "UST Mamiya Recoil Dart"
+    material: graphite
+    weight: "80 g"
+sources:
+  - "TaylorMade's own Hi-Toe 5 Wedge product page, specifications table (https://www.taylormadegolf.com/Hi-Toe-5-Wedge/DW-TC708.html?lang=en_US, accessed 28 December 2026) — all 14 loft, bounce and grind combinations with the 64-degree lie and lengths, grind descriptions, forged construction, custom-only ATC and the shafts. TaylorMade writes each loft with its bounce after the point (56.14 is 56 degrees with 14 of bounce)."
+  - "Golf.com Hi-Toe 5 launch report, 13 August 2026 (https://golf.com/gear/wedges/taylormade-hi-toe-5-wedges-forged/) — announcement date, 3 September retail date, finishes and shaft weights."
+related_models:
+  - slug: "taylormade/hi-toe-4-wedges"
+    label: "Predecessor: TaylorMade Hi-Toe 4"
+  - slug: "taylormade/mg5-wedges"
+    label: "Sibling line: TaylorMade MG5"
+faq:
+  - q: "What lofts does the TaylorMade Hi-Toe 5 come in?"
+    a: "50 to 60 degrees in 2-degree steps, in 14 loft, bounce and grind combinations."
+  - q: "What grinds does the Hi-Toe 5 offer?"
+    a: "Five: ATS at every loft, ATV and ATX at 58 and 60 degrees, ATW at 56 and 60, and the custom-order ATC at 58 and 60."
+  - q: "What changed from the Hi-Toe 4 to the Hi-Toe 5?"
+    a: "The Hi-Toe 5 is forged where the Hi-Toe 4 was cast, and gains saw-milled grooves. The grinds are the same five, but the matrix drops from 17 combinations to 14."
+  - q: "What is the bounce on the Hi-Toe 5 56-degree wedge?"
+    a: "10 degrees with the ATS grind or 14 degrees with the wide ATW grind."
+confidence: high

@@ -1,0 +1,83 @@
+brand: Takomo
+brand_slug: takomo
+model: Ignis D2
+slug: ignis-d2-driver
+club_type: driver
+year_introduced: 2026
+year_discontinued: null
+current_as_of: "2026-12"
+category: game-improvement
+construction: one-piece cast titanium head with a variable-thickness face, a carbon crown and a single rear weight port
+material: HST160C titanium alloy / carbon fibre crown
+successor: null
+predecessor: null
+description: >
+  The Ignis D2 is the second driver from Takomo, the Finnish direct-to-consumer brand,
+  on sale from 15 September 2026. Compared with the Ignis D1 it drops the heel and toe
+  weights and moves mass to the perimeter for a higher launch and more forgiveness. The
+  titanium head has a carbon crown and one rear weight port, fitted with a 3 g screw and
+  supplied with an 8 g alternative. It comes in 9 and 10.5 degrees, both at a 58-degree
+  lie, 45.75 inches and D2 swing weight, with an eight-setting adapter sleeve.
+variants:
+  - name: Ignis D2
+    description: >
+      The only head in the line, at 197 g with a neutral face angle. The adapter sleeve
+      fits right- and left-handed builds.
+specs:
+  - variant: Ignis D2
+    loft: 9.0
+    lie: 58.0
+    length: 45.75
+  - variant: Ignis D2
+    loft: 10.5
+    lie: 58.0
+    length: 45.75
+hosel:
+  system: "8-setting adapter sleeve"
+  loft_range: "±2°"
+  positions: 8
+  lie_effect: >
+    The lie is standard at N, NE and NW and upright at the other five settings; there is
+    no flat setting.
+  notes: >
+    Settings are marked with compass letters. The chart is for right-handed clubs: on
+    left-handed clubs the loft changes swap sign, so NE takes loft off and NW adds it.
+    Takomo's chart does not give the upright change in degrees for each setting.
+  settings:
+    - { setting: "N (standard)", loft: "std", lie: "std" }
+    - { setting: "NE", loft: "+1°", lie: "std" }
+    - { setting: "E", loft: "+2°", lie: "upright" }
+    - { setting: "SE", loft: "+1°", lie: "upright" }
+    - { setting: "S", loft: "std", lie: "upright" }
+    - { setting: "SW", loft: "−1°", lie: "upright" }
+    - { setting: "W", loft: "−2°", lie: "upright" }
+    - { setting: "NW", loft: "−1°", lie: "std" }
+stock_shafts:
+  - name: "Fujikura Ventus Red 5"
+    material: graphite
+    weight: "58.5-59 g"
+    flex: ["R", "S"]
+  - name: "Fujikura Ventus Blue 5"
+    material: graphite
+    weight: "58.5-59 g"
+    flex: ["R", "S"]
+  - name: "Fujikura Ventus Blue 6"
+    material: graphite
+    weight: "65 g"
+    flex: ["R", "S", "X"]
+sources:
+  - "Takomo's own Ignis D2 Driver product page (https://takomogolf.com/products/ignis-d2-driver, accessed 28 December 2026) — lofts, lie, length, head weight, swing weight, construction, weight screws and stock shafts."
+  - "Takomo's own adapter chart article (https://takomogolf.com/blogs/articles/takomo-driver-settings, accessed 28 December 2026) — the eight lettered settings with their loft and lie changes for right-handed clubs."
+  - "Golf.com Ignis D2 launch report, 15 September 2026 (https://golf.com/gear/drivers/takomos-new-ignis-d2-driver/) — launch date, one-piece casting and the changes from the Ignis D1."
+  - "Note: Takomo does not state head volume on its own pages, so it is omitted here."
+related_models:
+  - slug: "takomo/ignis-d2-fairway-wood"
+    label: "Same family: Takomo Ignis D2 fairway woods"
+faq:
+  - q: "What lofts does the Takomo Ignis D2 driver come in?"
+    a: "Two: 9 and 10.5 degrees, both with a 58 degree lie and a 45.75 inch length."
+  - q: "How do you adjust the Takomo Ignis D2 driver?"
+    a: "Its adapter sleeve has eight lettered settings. On a right-handed driver N is standard, NE and E add 1 and 2 degrees of loft, NW and W take off 1 and 2, and S keeps the loft with a more upright lie."
+  - q: "What shafts does the Takomo Ignis D2 come with?"
+    a: "Fujikura Ventus Red in the 50 gram class, or Ventus Blue in the 50 and 60 gram classes, with X-stiff offered in the 60 gram Blue."
+confidence: high

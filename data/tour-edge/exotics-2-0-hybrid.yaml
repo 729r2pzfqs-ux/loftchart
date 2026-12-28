@@ -1,0 +1,74 @@
+brand: Tour Edge
+brand_slug: tour-edge
+model: Exotics 2.0
+slug: exotics-2-0-hybrid
+club_type: hybrid
+year_introduced: 2026
+year_discontinued: null
+current_as_of: "2026-12"
+category: flagship
+construction: stainless steel body with a carbon crown, tungsten weighting and an Enhanced Pyramid Face
+material: stainless steel / carbon composite
+successor: null
+predecessor: Tour Edge Exotics Max
+description: >
+  The Exotics 2.0 hybrid is sold in a single head, the Max 2.0, announced by Tour Edge
+  on 8 December 2026 with retail from 15 January 2027. It has a carbon crown, tungsten
+  sole weighting and a rearward centre of gravity, and comes in four lofts from a
+  17-degree 2-hybrid to a 25-degree 5-hybrid. Head size falls from 115 cc to 108 cc
+  through the set, while lie moves half a degree upright and length drops half an inch
+  per club. Women's builds are an inch shorter.
+variants:
+  - name: Exotics Max 2.0
+    description: >
+      The only head in the hybrid line: a carbon-crowned, tungsten-weighted design at
+      115, 113, 110 and 108 cc from the 2-hybrid to the 5-hybrid. Only the 19° 3-hybrid
+      is offered left-handed.
+specs:
+  - variant: Exotics Max 2.0
+    loft: 17.0
+    lie: 58.0
+    length: 41.0
+  - variant: Exotics Max 2.0
+    loft: 19.0
+    lie: 58.5
+    length: 40.5
+  - variant: Exotics Max 2.0
+    loft: 22.0
+    lie: 59.0
+    length: 40.0
+  - variant: Exotics Max 2.0
+    loft: 25.0
+    lie: 59.5
+    length: 39.5
+stock_shafts:
+  - name: "Fujikura Ventus Blue/Black"
+    material: graphite
+    weight: "74-84.5 g"
+    flex: ["R", "S", "X"]
+  - name: "Fujikura Ventus Red/Black"
+    material: graphite
+    weight: "63-74 g"
+    flex: ["R", "S"]
+  - name: "Fujikura Ventus White/Black"
+    material: graphite
+    weight: "44.5-49 g"
+    flex: ["A", "R"]
+sources:
+  - "Tour Edge's own Exotics Max 2.0 Hybrid product page (https://www.touredge.com/products/exotics-max-2-0-hybrid, accessed 28 December 2026) — lofts, lies, lengths, head volumes, handedness, stock shafts, carbon crown and tungsten weighting."
+  - "Tour Edge press release, 8 December 2026 (https://www.touredge.com/blogs/news/tour-edge-introduces-exotics-2-0-family-of-metalwoods) — announcement date used for year_introduced, retail date of 15 January 2027, the same lofts and handedness, and the construction and weighting details."
+  - "The Hackers Paradise Exotics 2.0 review (https://www.thehackersparadise.com/tour-edge-exotics-2-0-fairway-woods-hybrid/) — stainless steel body."
+  - "Note: treated as a fixed-hosel club. Tour Edge prints a settings table on the page of every adjustable Exotics 2.0 club and none for the hybrid, but it does not describe the hosel in words."
+related_models:
+  - slug: "tour-edge/exotics-2-0-driver"
+    label: "Same family: Tour Edge Exotics 2.0 drivers"
+  - slug: "tour-edge/exotics-2-0-fairway-wood"
+    label: "Same family: Tour Edge Exotics 2.0 fairway woods"
+faq:
+  - q: "What lofts does the Tour Edge Exotics 2.0 hybrid come in?"
+    a: "Four: 17 degrees (2-hybrid), 19 (3-hybrid), 22 (4-hybrid) and 25 (5-hybrid)."
+  - q: "How long is the Exotics Max 2.0 3-hybrid?"
+    a: "The 19 degree 3-hybrid is 40.5 inches long with a 58.5 degree lie. Women's builds are one inch shorter."
+  - q: "Is the Exotics Max 2.0 hybrid available left-handed?"
+    a: "Only in the 19 degree 3-hybrid. The 17, 22 and 25 degree heads are right-hand only."
+confidence: high

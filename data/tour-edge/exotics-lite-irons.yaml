@@ -1,0 +1,99 @@
+brand: Tour Edge
+brand_slug: tour-edge
+model: Exotics Lite
+slug: exotics-lite-irons
+club_type: irons
+year_introduced: 2026
+year_discontinued: null
+current_as_of: "2026-12"
+category: super-game-improvement
+construction: hollow-body ironwood shape with a shallow variable-thickness face, perimeter weighting and VIBRCOR TPU injection
+material: not specified by Tour Edge
+successor: null
+predecessor: Tour Edge Exotics X725
+description: >
+  The Exotics Lite is the lightweight super-game-improvement iron in the Exotics line
+  Tour Edge announced on 15 December 2026, at retail from 15 January 2027. It replaces
+  the Exotics X725 and keeps that model's shallow, hollow ironwood shape. Tour Edge aims
+  it at slow to moderate swing speeds and says a club weighs 28 grams less in total than
+  the Max 2.0, at a D0 swing weight. Lofts are weaker than the Max 2.0's, 29 degrees
+  against 27.5 at the 7-iron, and offset is larger throughout, 5 mm against 4 mm at the
+  7-iron. The set runs 5-iron to a 54-degree sand wedge, right-handed only.
+specs:
+  - club: "5"
+    loft: 23.0
+    lie: 61.5
+    length: 38.25
+    offset: 0.236
+  - club: "6"
+    loft: 26.0
+    lie: 62.0
+    length: 37.75
+    offset: 0.217
+  - club: "7"
+    loft: 29.0
+    lie: 62.5
+    length: 37.25
+    offset: 0.197
+  - club: "8"
+    loft: 33.5
+    lie: 63.0
+    length: 36.75
+    offset: 0.177
+  - club: "9"
+    loft: 38.0
+    lie: 63.5
+    length: 36.25
+    offset: 0.157
+  - club: "PW"
+    loft: 43.5
+    lie: 64.0
+    length: 35.75
+    offset: 0.157
+  - club: "AW"
+    loft: 49.0
+    lie: 64.0
+    length: 35.5
+    offset: 0.138
+  - club: "SW"
+    loft: 54.0
+    lie: 64.0
+    length: 35.25
+    offset: 0.118
+stock_shafts:
+  - name: "KBS Max MT 85"
+    material: steel
+    weight: "85 g"
+    flex: ["R", "S"]
+  - name: "Fujikura Ventus Blue/Black"
+    material: graphite
+    weight: "74-84.5 g"
+    flex: ["R", "S", "X"]
+  - name: "Fujikura Ventus Red/Black"
+    material: graphite
+    weight: "63-74 g"
+    flex: ["R", "S"]
+  - name: "Fujikura Ventus White/Black"
+    material: graphite
+    weight: "44.5-49 g"
+    flex: ["A", "R"]
+sources:
+  - "Tour Edge's own Exotics Lite Irons product page, specifications table (https://www.touredge.com/products/exotics-lite-irons, accessed 28 December 2026) — every loft, lie, length and offset above, right-hand-only availability and the stock shafts."
+  - "Tour Edge Exotics irons press release, 15 December 2026 (https://www.firstcallgolf.com/industry-news/release/2026-12-15/tour-edge-introduces-three-new-performance-irons-to-the-exotics-series) — announcement date used for year_introduced, pre-order from 15 December 2026 and retail from 15 January 2027, the same lofts, construction and stock shafts. Also the source of the 28-gram weight saving and D0 swing weight quoted in the description."
+  - "MyGolfSpy, 'Tour Edge Exotics 2027: One Iron Family, Three Very Different Jobs' (https://mygolfspy.com/news-opinion/tour-edge-exotics-2027-one-iron-family-three-very-different-jobs/) — the Lite as the replacement for the Exotics X725."
+  - "Note: bounce and swing weight are not in Tour Edge's per-club table and are omitted. Offsets are published in millimetres and converted to inches here."
+related_models:
+  - slug: "tour-edge/exotics-hb-irons"
+    label: "Same family: Tour Edge Exotics HB"
+  - slug: "tour-edge/exotics-max-2-0-irons"
+    label: "Same family: Tour Edge Exotics Max 2.0"
+faq:
+  - q: "What is the loft of a Tour Edge Exotics Lite 7-iron?"
+    a: "The Exotics Lite 7-iron has a loft of 29 degrees, a lie of 62.5 degrees and a length of 37.25 inches."
+  - q: "What is the difference between the Exotics Lite and Max 2.0 irons?"
+    a: "The Lite is a shallower hollow-body head with more offset, a lighter build and weaker lofts: 29 degrees at the 7-iron against 27.5, and 43.5 at the pitching wedge against 42."
+  - q: "Is there an Exotics Lite 4-iron?"
+    a: "No. Tour Edge's table starts at a 23-degree 5-iron and ends at a 54-degree sand wedge."
+  - q: "What did the Exotics Lite replace?"
+    a: "It takes over from the Exotics X725 as the super-game-improvement, ironwood-style model in the range."
+confidence: high

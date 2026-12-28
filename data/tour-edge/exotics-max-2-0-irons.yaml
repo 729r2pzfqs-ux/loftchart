@@ -1,0 +1,109 @@
+brand: Tour Edge
+brand_slug: tour-edge
+model: Exotics Max 2.0
+slug: exotics-max-2-0-irons
+club_type: irons
+year_introduced: 2026
+year_discontinued: null
+current_as_of: "2026-12"
+category: game-improvement
+construction: wide-sole game-improvement head with a variable-thickness Enhanced Pyramid Face and VIBRCOR TPU injection
+material: not specified by Tour Edge
+successor: null
+predecessor: Tour Edge Exotics Max
+description: >
+  The Exotics Max 2.0 is Tour Edge's game-improvement iron for 2027, announced on 15
+  December 2026 with retail from 15 January 2027. It follows the first Exotics Max and
+  keeps that set's lofts, lies, lengths and offsets unchanged, with a cleaner badge, a
+  wide sole and a variable-thickness Enhanced Pyramid Face backed by VIBRCOR TPU. Lofts
+  are strong: 27.5 degrees at the 7-iron and 42 at the pitching wedge, so the set
+  carries three further wedges at 46, 51 and 56 degrees. It is sold in right and left
+  hand, and women's builds are one inch shorter.
+specs:
+  - club: "4"
+    loft: 19.0
+    lie: 61.0
+    length: 38.75
+    offset: 0.197
+  - club: "5"
+    loft: 21.5
+    lie: 61.5
+    length: 38.25
+    offset: 0.197
+  - club: "6"
+    loft: 24.0
+    lie: 62.0
+    length: 37.75
+    offset: 0.177
+  - club: "7"
+    loft: 27.5
+    lie: 62.5
+    length: 37.25
+    offset: 0.157
+  - club: "8"
+    loft: 32.0
+    lie: 63.0
+    length: 36.75
+    offset: 0.138
+  - club: "9"
+    loft: 37.0
+    lie: 63.5
+    length: 36.25
+    offset: 0.118
+  - club: "PW"
+    loft: 42.0
+    lie: 64.0
+    length: 35.75
+    offset: 0.098
+  - club: "AW"
+    loft: 46.0
+    lie: 64.0
+    length: 35.5
+    offset: 0.098
+  - club: "GW"
+    loft: 51.0
+    lie: 64.0
+    length: 35.25
+    offset: 0.079
+  - club: "SW"
+    loft: 56.0
+    lie: 64.0
+    length: 35.25
+    offset: 0.079
+stock_shafts:
+  - name: "KBS Tour Lite"
+    material: steel
+    weight: "105 g"
+    flex: ["R", "S"]
+  - name: "Fujikura Ventus Blue/Black"
+    material: graphite
+    weight: "74-84.5 g"
+    flex: ["R", "S", "X"]
+  - name: "Fujikura Ventus Red/Black"
+    material: graphite
+    weight: "63-74 g"
+    flex: ["R", "S"]
+  - name: "Fujikura Ventus White/Black"
+    material: graphite
+    weight: "44.5-49 g"
+    flex: ["A", "R"]
+sources:
+  - "Tour Edge's own Exotics Max 2.0 Irons product page, specifications table (https://www.touredge.com/products/exotics-max-2-0-irons, accessed 28 December 2026) — every loft, lie, length and offset above, right- and left-hand availability and the stock shafts."
+  - "Tour Edge Exotics irons press release, 15 December 2026 (https://www.firstcallgolf.com/industry-news/release/2026-12-15/tour-edge-introduces-three-new-performance-irons-to-the-exotics-series) — announcement date used for year_introduced, pre-order from 15 December 2026 and retail from 15 January 2027, the same lofts, construction and stock shafts."
+  - "Tour Edge's Exotics Max Irons product page (https://www.touredge.com/products/exotics-max-irons-1, accessed 28 December 2026) — the first Exotics Max table, identical club for club, used for the comparison in the description."
+  - "Note: bounce and swing weight are not in Tour Edge's per-club table and are omitted. Offsets are published in millimetres and converted to inches here."
+related_models:
+  - slug: "tour-edge/exotics-hb-irons"
+    label: "Same family: Tour Edge Exotics HB"
+  - slug: "tour-edge/exotics-lite-irons"
+    label: "Same family: Tour Edge Exotics Lite"
+faq:
+  - q: "What is the loft of a Tour Edge Exotics Max 2.0 7-iron?"
+    a: "The Exotics Max 2.0 7-iron has a loft of 27.5 degrees, a lie of 62.5 degrees and a length of 37.25 inches."
+  - q: "Did the lofts change from the Exotics Max to the Max 2.0?"
+    a: "No. Tour Edge publishes the same lofts, lies, lengths and offsets for both, from a 19-degree 4-iron to a 56-degree sand wedge."
+  - q: "What wedges come with the Exotics Max 2.0?"
+    a: "The pitching wedge is 42 degrees, and Tour Edge offers a matching 46-degree AW, 51-degree GW and 56-degree SW."
+  - q: "Are the Exotics Max 2.0 irons available left-handed?"
+    a: "Yes, the Max 2.0 is listed in both right and left hand."
+confidence: high

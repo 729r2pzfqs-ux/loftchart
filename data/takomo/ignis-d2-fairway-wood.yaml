@@ -1,0 +1,71 @@
+brand: Takomo
+brand_slug: takomo
+model: Ignis D2
+slug: ignis-d2-fairway-wood
+club_type: fairway_wood
+year_introduced: 2026
+year_discontinued: null
+current_as_of: "2026-12"
+category: game-improvement
+construction: stainless steel body with a carbon crown, variable-thickness face, sole rails and changeable sole weights
+material: Hyper 17-4 stainless steel / carbon fibre crown
+successor: null
+predecessor: null
+description: >
+  The Ignis D2 fairway woods are Takomo's direct-to-consumer fairway line, launched on 6
+  May 2026, four months before the Ignis D2 driver. There are three heads, a 15-degree
+  3-wood, an 18-degree 5-wood and a 21-degree 7-wood, each with a stainless steel body,
+  a carbon crown and rails on the sole. All three are supplied with 8 g and 3 g sole
+  screws and use an adjustable adapter sleeve. Swing weight is D2 with the regular and
+  stiff Ventus Red shafts.
+variants:
+  - name: Ignis D2
+    description: >
+      One head shape in three lofts, weighing 220 g, 228 g and 232 g from the 3-wood to
+      the 7-wood, with a neutral face angle. The 3-wood has front and rear weight ports;
+      the 5- and 7-woods have one.
+specs:
+  - variant: Ignis D2
+    loft: 15.0
+    lie: 58.0
+    length: 43.25
+  - variant: Ignis D2
+    loft: 18.0
+    lie: 58.5
+    length: 42.5
+  - variant: Ignis D2
+    loft: 21.0
+    lie: 59.0
+    length: 41.75
+hosel:
+  system: "Adjustable adapter sleeve"
+  loft_range: "±2°"
+  lie_effect: >
+    The sleeve also offers a setting that is 1° more upright.
+  notes: >
+    Takomo publishes a setting-by-setting chart for the Ignis D2 driver but not for the
+    fairway woods, so no settings table is reproduced here.
+stock_shafts:
+  - name: "Fujikura Ventus Red"
+    material: graphite
+    weight: "58-65 g"
+    flex: ["A", "R", "S"]
+  - name: "Fujikura Ventus Blue"
+    material: graphite
+    weight: "65-77.5 g"
+    flex: ["R", "S", "X"]
+sources:
+  - "Takomo's own Ignis D2 Fairway Wood product page (https://takomogolf.com/products/ignis-d2-fairway-wood, accessed 28 December 2026) — lofts, lies, lengths, head weights, swing weights, materials, weight screws and stock shafts."
+  - "Takomo's own fairway wood article (https://takomogolf.com/blogs/articles/fairway-woods-deep-dive, accessed 28 December 2026) — the same specs and the 2-degree loft and 1-degree upright adjustment."
+  - "MyGolfSpy launch report, 6 May 2026 (https://mygolfspy.com/news-opinion/takomo-continues-to-flesh-out-its-offering-with-a-new-fairway-wood/) — launch date, sole rails and weight ports."
+related_models:
+  - slug: "takomo/ignis-d2-driver"
+    label: "Same family: Takomo Ignis D2 driver"
+faq:
+  - q: "What lofts do the Takomo Ignis D2 fairway woods come in?"
+    a: "Three: a 15 degree 3-wood, an 18 degree 5-wood and a 21 degree 7-wood."
+  - q: "How long is the Takomo Ignis D2 3-wood?"
+    a: "43.25 inches with a 58 degree lie. The 5-wood is 42.5 inches and the 7-wood 41.75."
+  - q: "Is the Takomo Ignis D2 fairway wood adjustable?"
+    a: "Yes. The adapter sleeve moves loft up to 2 degrees either way and includes a setting 1 degree more upright. Takomo has not published a setting-by-setting chart for the fairway woods."
+confidence: high

@@ -122,6 +122,8 @@ stock_shafts:
     material: steel
     flex: ["Wedge"]
 related_models:
+  - slug: "taylormade/hi-toe-5-wedges"
+    label: "Successor: TaylorMade Hi-Toe 5"
   - slug: "taylormade/mg5-wedges"
     label: "Sibling line: TaylorMade MG5"
 sources:

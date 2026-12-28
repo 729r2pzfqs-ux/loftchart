@@ -1,0 +1,93 @@
+brand: Mizuno
+brand_slug: mizuno
+model: Pro S-4
+slug: pro-s4-irons
+club_type: irons
+year_introduced: 2026
+year_discontinued: null
+current_as_of: "2026-12"
+category: players
+construction: Grain Flow Forged HD, one-piece cavity back
+material: 1025E Pure Select mild carbon steel with a copper underlay
+successor: null
+predecessor: null
+description: >
+  The Mizuno Pro S-4 is the third iron in the Mizuno Pro Signature series, unveiled in
+  September 2026 and on sale from 17 September. It is a one-piece forged cavity back
+  that Mizuno calls the most forgiving Signature model, with a wider sole, a deeper
+  centre of gravity and more offset than the S-3. Lofts, lies and lengths match the S-3
+  exactly, 34 degrees at the 7-iron and 46 at the pitching wedge, so the two can be
+  mixed in one set. It is published 3-iron to pitching wedge in both hands, and Mizuno
+  does not publish bounce or swing weight.
+length_note: >
+  These lengths use the USGA / R&A measuring method, which Mizuno adopted for its
+  published spec tables with the Signature series. They read about a quarter inch longer
+  than the figures Mizuno published for earlier models such as the JPX923 and Mizuno Pro
+  241, 243 and 245, but Mizuno states that actual club length is unchanged. Subtract
+  0.25 inches to compare with an older Mizuno chart.
+specs:
+  - club: "3"
+    loft: 21.0
+    lie: 60.0
+    length: 39.25
+    offset: 0.173
+  - club: "4"
+    loft: 24.0
+    lie: 60.5
+    length: 38.75
+    offset: 0.165
+  - club: "5"
+    loft: 27.0
+    lie: 61.0
+    length: 38.25
+    offset: 0.157
+  - club: "6"
+    loft: 30.0
+    lie: 61.5
+    length: 37.75
+    offset: 0.150
+  - club: "7"
+    loft: 34.0
+    lie: 62.0
+    length: 37.25
+    offset: 0.138
+  - club: "8"
+    loft: 38.0
+    lie: 62.5
+    length: 36.75
+    offset: 0.126
+  - club: "9"
+    loft: 42.0
+    lie: 63.0
+    length: 36.25
+    offset: 0.114
+  - club: "PW"
+    loft: 46.0
+    lie: 63.5
+    length: 35.75
+    offset: 0.102
+stock_shafts:
+  - name: "True Temper Dynamic Gold Mid 115"
+    material: steel
+    flex: ["S"]
+sources:
+  - "Mizuno official Pro S-4 club-specification page (https://mizunogolf.com/ca/golf-clubs/mp-series/mizuno-pro-s4/club-specification/, accessed 28 December 2026) — loft, lie, offset (published in inches) and length for the 3-iron through pitching wedge, in right and left hand."
+  - "Mizuno USA announcement, 11 September 2026 (https://usa.mizuno.com/blog/theinsider/2026/09/11/mizuno-pro-s-4-expands-signature-series-forgivingtour-inspired-iron-yet-legacy-reborn/) — availability from 17 September 2026, 1025E Pure Select steel, copper underlay, wider sole, increased offset and its place in the Signature series."
+  - "Mizuno USA Pro S-4 seven-piece set listing (https://usa.mizuno.com/golf-mizuno-pro-s-4-irons-right-hand-7-piece-set/) — Grain Flow Forged HD one-piece construction and the Dynamic Gold Mid 115 S300 shaft of the boxed 4-PW set."
+  - "Length basis: the figures match Mizuno's published Pro S-3 table club for club, which uses the USGA / R&A measuring method described on Mizuno's Pro 243 specification page."
+  - "Note: bounce and swing weight are not published and are omitted."
+related_models:
+  - slug: "mizuno/pro-s3-irons"
+    label: "Range sibling: Mizuno Pro S-3"
+  - slug: "mizuno/pro-s1-irons"
+    label: "Range sibling: Mizuno Pro S-1"
+faq:
+  - q: "What is the loft of a Mizuno Pro S-4 7-iron?"
+    a: "The Mizuno Pro S-4 7-iron has a loft of 34 degrees, with a 62-degree lie and a 37.25-inch length measured by the USGA / R&A method."
+  - q: "What is the difference between the Mizuno Pro S-3 and S-4?"
+    a: "The S-4 has a wider sole, a deeper centre of gravity and more offset, 0.138 inches at the 7-iron against 0.114 on the S-3. Lofts, lies and lengths are identical club for club."
+  - q: "Can you mix Mizuno Pro S-3 and S-4 irons?"
+    a: "The published numbers allow it: lofts, lies and lengths are the same in both sets from the 3-iron to the pitching wedge, so S-4 long irons fit above S-3 short irons without a loft gap."
+  - q: "When was the Mizuno Pro S-4 released?"
+    a: "Mizuno unveiled it in September 2026 and put it on sale on 17 September 2026."
+confidence: high

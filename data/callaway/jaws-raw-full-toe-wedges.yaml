@@ -9,7 +9,7 @@ category: specialty
 construction: cast 8620 carbon steel, raw unplated face, full-face JAWS grooves, high-toe profile
 material: 8620 carbon steel
 predecessor: Callaway JAWS Full Toe
-successor: null
+successor: Callaway Full Toe SP
 description: >
   The JAWS Raw Full Toe is Callaway's 2023 high-toe specialty wedge, at
   retail from 7 April 2023. It moves the JAWS Full Toe concept onto the
@@ -18,8 +18,8 @@ description: >
   new J Grind — moderate heel-to-toe camber, a slightly raised heel, a
   pre-worn leading edge and a sole that widens toward the toe — at a single
   10-degree bounce across four lofts. It left the range when the Opus
-  family replaced Callaway's wedge lineup from late 2024; the full-toe slot
-  continued with the Opus-generation full-toe models.
+  family replaced Callaway's wedge lineup from late 2024; the full-toe shape
+  returned in 2026 as the Full Toe SP.
 grinds:
   - code: J
     name: J Grind
@@ -57,6 +57,8 @@ stock_shafts:
     material: graphite
     flex: ["Wedge"]
 related_models:
+  - slug: "callaway/full-toe-sp-wedges"
+    label: "Successor: Callaway Full Toe SP"
   - slug: "callaway/jaws-raw-wedges"
     label: "Sibling: JAWS Raw"
 sources:

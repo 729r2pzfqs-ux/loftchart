@@ -81,6 +81,8 @@ related_models:
     label: "Predecessor: Mizuno Pro 241"
   - slug: "mizuno/pro-s3-irons"
     label: "Range sibling: Mizuno Pro S-3"
+  - slug: "mizuno/pro-s4-irons"
+    label: "Range sibling: Mizuno Pro S-4"
 faq:
   - q: "What is the loft of a Mizuno Pro S-1 7-iron?"
     a: "The Mizuno Pro S-1 7-iron has a loft of 34 degrees, with a 62-degree lie and a 37.25-inch steel-shaft length measured by the USGA / R&A method."
