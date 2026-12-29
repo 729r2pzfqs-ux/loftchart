@@ -2610,6 +2610,13 @@ def brands_index(brands, by_brand, all_models):
 # cards do not already say — indexed, it competes with them for nothing.
 YEAR_MIN_MODELS = 3
 
+# Since 29 December 2026 no comparison or year page is offered to Google: they
+# are the pages most alike on the site, and Google dropped the whole site in
+# August 2026. The tag is googlebot-only, so Bing still indexes them, and they
+# stay in the sitemap, which Bing and IndexNow read. The /compare/ and /years/
+# index pages are not affected. Set to False and rebuild to undo.
+HIDE_WEAK_FROM_GOOGLE = True
+
 
 def club_row(m, club):
     for row in m["specs"]:
@@ -2774,7 +2781,8 @@ def year_page(year, ms, brands, by_year):
     # A year page listing one or two models is a thin duplicate of the cards it
     # holds. Keep it as a crawl path from /years/, but out of the index.
     page(f"/years/{year}/", title, desc, body, brands, [bc, item_list(ms, f"{year} releases")],
-         noindex=len(ms) < YEAR_MIN_MODELS)
+         noindex=len(ms) < YEAR_MIN_MODELS,
+         googlebot_noindex=HIDE_WEAK_FROM_GOOGLE)
 
 
 def years_index(by_year, brands, all_models):
@@ -3001,7 +3009,8 @@ def find_pairs(models, by_key):
 
 
 # --------------------------------------------------------------------------
-# Which comparisons Google may index. Every declared pair still gets a page,
+# Which comparisons search engines may index (Google: see
+# HIDE_WEAK_FROM_GOOGLE, which currently hides them all). Every declared pair still gets a page,
 # since they carry internal-navigation value, but most are vintage or niche
 # pairs nobody searches for. Only generation upgrades within the most-searched
 # current lines, plus the curated popular list below, stay indexable; the rest
@@ -3821,7 +3830,7 @@ def wedge_compare_page(a, b, brands, indexed=False, generation=False):
 """
     page(url, title, desc, body, brands, [bc] + ([faq_ld] if faq_ld else []),
          noindex=not indexed and slug not in BING_KEEP_COMPARES,
-         googlebot_noindex=not indexed)
+         googlebot_noindex=HIDE_WEAK_FROM_GOOGLE or not indexed)
     return slug
 
 
@@ -4076,7 +4085,7 @@ def driver_compare_page(a, b, brands, indexed=False, generation=False):
 """
     page(url, title, desc, body, brands, [bc] + ([faq_ld] if faq_ld else []),
          noindex=not indexed and slug not in BING_KEEP_COMPARES,
-         googlebot_noindex=not indexed)
+         googlebot_noindex=HIDE_WEAK_FROM_GOOGLE or not indexed)
     return slug
 
 
@@ -4253,7 +4262,7 @@ def compare_page(a, b, brands, indexed=False, generation=False):
 """
     page(url, title, desc, body, brands, [bc] + ([faq_ld] if faq_ld else []),
          noindex=not indexed and slug not in BING_KEEP_COMPARES,
-         googlebot_noindex=not indexed)
+         googlebot_noindex=HIDE_WEAK_FROM_GOOGLE or not indexed)
     return slug
 
 
@@ -9138,7 +9147,8 @@ def main():
              if y not in thin_years]
     urls += [(f"/category/{c}/", "0.6", newest(ms)) for c, ms in by_cat.items()]
     urls += [("/compare/", "0.7", site_mod)]
-    # Only the comparisons Google may index; the rest carry a googlebot noindex.
+    # Only the indexable comparisons. Google is kept off these too for now
+    # (HIDE_WEAK_FROM_GOOGLE), but Bing reads them from here.
     urls += [(f"/compare/{slug}/", "0.7",
               max(a["modified"], b["modified"]))
              for slug, a, b, indexed in pairs_built if indexed]
